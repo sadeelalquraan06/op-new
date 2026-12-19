@@ -1,0 +1,202 @@
+{
+  "algorithm": "GA (uniform)",
+  "fraction": 0.1,
+  "train_rows": 7340,
+  "validation_rows": 15873,
+  "seed": 42,
+  "runtime_seconds": 262.03158545199994,
+  "runtime_per_unique_evaluation_seconds": 0.3466026262592592,
+  "unique_evaluations": 756,
+  "evaluation_requests": 901,
+  "best_macro_f1": 0.7482119232302515,
+  "best_fitness": 0.7347972890839101,
+  "baseline_all_features_macro_f1": 0.7365121895568916,
+  "selected_group_count": 11,
+  "selected_encoded_count": 23,
+  "selected_group_names": [
+    "sbytes",
+    "dbytes",
+    "sttl",
+    "dttl",
+    "Spkts",
+    "smeansz",
+    "Dintpkt",
+    "is_sm_ips_ports",
+    "ct_flw_http_mthd",
+    "ct_srv_dst",
+    "service"
+  ],
+  "selected_group_indices": [
+    1,
+    2,
+    3,
+    4,
+    9,
+    15,
+    22,
+    26,
+    28,
+    32,
+    40
+  ],
+  "config": {
+    "lambda": 0.05,
+    "rf_estimators": 50,
+    "generations": 30,
+    "iterations_pso": 30,
+    "iterations_sa": 900
+  },
+  "timing_scope": "optimization loop only; excludes data loading, subsampling and the all-features baseline",
+  "history": [
+    {
+      "step": 1,
+      "best_fitness": 0.7097919147125856,
+      "step_type": "generation"
+    },
+    {
+      "step": 2,
+      "best_fitness": 0.7133061174798667,
+      "step_type": "generation"
+    },
+    {
+      "step": 3,
+      "best_fitness": 0.7158358805552373,
+      "step_type": "generation"
+    },
+    {
+      "step": 4,
+      "best_fitness": 0.7158358805552373,
+      "step_type": "generation"
+    },
+    {
+      "step": 5,
+      "best_fitness": 0.7205913760527828,
+      "step_type": "generation"
+    },
+    {
+      "step": 6,
+      "best_fitness": 0.7205913760527828,
+      "step_type": "generation"
+    },
+    {
+      "step": 7,
+      "best_fitness": 0.7252871562902372,
+      "step_type": "generation"
+    },
+    {
+      "step": 8,
+      "best_fitness": 0.7252871562902372,
+      "step_type": "generation"
+    },
+    {
+      "step": 9,
+      "best_fitness": 0.7252871562902372,
+      "step_type": "generation"
+    },
+    {
+      "step": 10,
+      "best_fitness": 0.726553306531734,
+      "step_type": "generation"
+    },
+    {
+      "step": 11,
+      "best_fitness": 0.727241554106397,
+      "step_type": "generation"
+    },
+    {
+      "step": 12,
+      "best_fitness": 0.7274350993460527,
+      "step_type": "generation"
+    },
+    {
+      "step": 13,
+      "best_fitness": 0.7274350993460527,
+      "step_type": "generation"
+    },
+    {
+      "step": 14,
+      "best_fitness": 0.7274350993460527,
+      "step_type": "generation"
+    },
+    {
+      "step": 15,
+      "best_fitness": 0.7308390856376501,
+      "step_type": "generation"
+    },
+    {
+      "step": 16,
+      "best_fitness": 0.7308390856376501,
+      "step_type": "generation"
+    },
+    {
+      "step": 17,
+      "best_fitness": 0.7334100044818488,
+      "step_type": "generation"
+    },
+    {
+      "step": 18,
+      "best_fitness": 0.7334100044818488,
+      "step_type": "generation"
+    },
+    {
+      "step": 19,
+      "best_fitness": 0.7334100044818488,
+      "step_type": "generation"
+    },
+    {
+      "step": 20,
+      "best_fitness": 0.7334100044818488,
+      "step_type": "generation"
+    },
+    {
+      "step": 21,
+      "best_fitness": 0.7334100044818488,
+      "step_type": "generation"
+    },
+    {
+      "step": 22,
+      "best_fitness": 0.7347972890839101,
+      "step_type": "generation"
+    },
+    {
+      "step": 23,
+      "best_fitness": 0.7347972890839101,
+      "step_type": "generation"
+    },
+    {
+      "step": 24,
+      "best_fitness": 0.7347972890839101,
+      "step_type": "generation"
+    },
+    {
+      "step": 25,
+      "best_fitness": 0.7347972890839101,
+      "step_type": "generation"
+    },
+    {
+      "step": 26,
+      "best_fitness": 0.7347972890839101,
+      "step_type": "generation"
+    },
+    {
+      "step": 27,
+      "best_fitness": 0.7347972890839101,
+      "step_type": "generation"
+    },
+    {
+      "step": 28,
+      "best_fitness": 0.7347972890839101,
+      "step_type": "generation"
+    },
+    {
+      "step": 29,
+      "best_fitness": 0.7347972890839101,
+      "step_type": "generation"
+    },
+    {
+      "step": 30,
+      "best_fitness": 0.7347972890839101,
+      "step_type": "generation"
+    }
+  ]
+}
