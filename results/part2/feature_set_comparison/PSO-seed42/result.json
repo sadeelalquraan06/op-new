@@ -1,0 +1,100 @@
+{
+  "candidate": "PSO-seed42",
+  "n_groups": 16,
+  "n_encoded_columns": 16,
+  "groups": [
+    "Dintpkt",
+    "Spkts",
+    "ackdat",
+    "ct_dst_ltm",
+    "ct_flw_http_mthd",
+    "ct_ftp_cmd",
+    "ct_src_dport_ltm",
+    "ct_srv_dst",
+    "dbytes",
+    "dloss",
+    "dmeansz",
+    "is_sm_ips_ports",
+    "sbytes",
+    "sloss",
+    "smeansz",
+    "sttl"
+  ],
+  "rf_estimators": 50,
+  "seeds": [
+    42,
+    7,
+    21,
+    100,
+    2026
+  ],
+  "mean_macro_f1": 0.7719435607251869,
+  "std_macro_f1": 0.002244337532613482,
+  "runs": [
+    {
+      "seed": 42,
+      "macro_f1": 0.7716714549280109,
+      "macro_f1_sklearn": 0.7716714549280109,
+      "per_class_f1": {
+        "Normal": 0.9985366605052373,
+        "Generic": 0.9736959429335711,
+        "Exploits": 0.7892632781267847,
+        "Fuzzers": 0.816010329244674,
+        "DoS": 0.28085106382978725
+      },
+      "seconds": 0.819561847000017
+    },
+    {
+      "seed": 7,
+      "macro_f1": 0.7750414460194222,
+      "macro_f1_sklearn": 0.7750414460194222,
+      "per_class_f1": {
+        "Normal": 0.9984982094035196,
+        "Generic": 0.9719376391982183,
+        "Exploits": 0.7869994196169472,
+        "Fuzzers": 0.8060836501901141,
+        "DoS": 0.3116883116883117
+      },
+      "seconds": 0.7855716159999986
+    },
+    {
+      "seed": 21,
+      "macro_f1": 0.7687208280881586,
+      "macro_f1_sklearn": 0.7687208280881586,
+      "per_class_f1": {
+        "Normal": 0.9985752243059032,
+        "Generic": 0.9714285714285714,
+        "Exploits": 0.7914991384261918,
+        "Fuzzers": 0.8120590121872996,
+        "DoS": 0.270042194092827
+      },
+      "seconds": 0.8136075510000182
+    },
+    {
+      "seed": 100,
+      "macro_f1": 0.7722210228402452,
+      "macro_f1_sklearn": 0.7722210228402452,
+      "per_class_f1": {
+        "Normal": 0.9984213160833237,
+        "Generic": 0.9740840035746202,
+        "Exploits": 0.7875647668393783,
+        "Fuzzers": 0.8091895341416719,
+        "DoS": 0.2918454935622318
+      },
+      "seconds": 0.9238735499999962
+    },
+    {
+      "seed": 2026,
+      "macro_f1": 0.7720630517500976,
+      "macro_f1_sklearn": 0.7720630517500976,
+      "per_class_f1": {
+        "Normal": 0.9984597612629957,
+        "Generic": 0.9736724676483712,
+        "Exploits": 0.7928240740740741,
+        "Fuzzers": 0.8096446700507615,
+        "DoS": 0.2857142857142857
+      },
+      "seconds": 0.9397025060000033
+    }
+  ]
+}
