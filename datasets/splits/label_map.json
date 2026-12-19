@@ -1,0 +1,17 @@
+{
+  "label_map": {
+    "Normal": 0,
+    "Generic": 1,
+    "Exploits": 2,
+    "Fuzzers": 3,
+    "DoS": 4,
+    "Reconnaissance": 5
+  },
+  "emerging": "Reconnaissance",
+  "rare": [
+    "Analysis",
+    "Backdoors",
+    "Shellcode",
+    "Worms"
+  ]
+}
