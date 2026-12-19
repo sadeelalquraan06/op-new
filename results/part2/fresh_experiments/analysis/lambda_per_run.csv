@@ -1,0 +1,13 @@
+lambda,seed,best_macro_f1,best_fitness,selected_group_count,source_file
+0.0,7,0.7822832328250445,0.7822832328250445,17,results\part2\fresh_experiments\lambda\lambda_0.00\seed_7\ga_result.json
+0.0,21,0.7844316413615631,0.7844316413615631,16,results\part2\fresh_experiments\lambda\lambda_0.00\seed_21\ga_result.json
+0.0,42,0.7818948020728722,0.7818948020728722,19,results\part2\fresh_experiments\lambda\lambda_0.00\seed_42\ga_result.json
+0.02,7,0.786662489020635,0.779833220727952,14,results\part2\fresh_experiments\lambda\lambda_0.02\seed_7\ga_result.json
+0.02,21,0.7800007995197202,0.7731715312270373,14,results\part2\fresh_experiments\lambda\lambda_0.02\seed_21\ga_result.json
+0.02,42,0.7845751693150349,0.7767702912662544,16,results\part2\fresh_experiments\lambda\lambda_0.02\seed_42\ga_result.json
+0.05,7,0.7852140277062821,0.7705798813648187,12,results\part2\fresh_experiments\lambda\lambda_0.05\seed_7\ga_result.json
+0.05,21,0.7845630706428073,0.7687094121062219,13,results\part2\fresh_experiments\lambda\lambda_0.05\seed_21\ga_result.json
+0.05,42,0.7863336993856477,0.7668215042636964,16,results\part2\fresh_experiments\lambda\lambda_0.05\seed_42\ga_result.json
+0.1,7,0.7821722761306933,0.762660081008742,8,results\part2\fresh_experiments\lambda\lambda_0.10\seed_7\ga_result.json
+0.1,21,0.7763589793330071,0.7592858086012998,7,results\part2\fresh_experiments\lambda\lambda_0.10\seed_21\ga_result.json
+0.1,42,0.7798224362509851,0.7651882899095217,6,results\part2\fresh_experiments\lambda\lambda_0.10\seed_42\ga_result.json

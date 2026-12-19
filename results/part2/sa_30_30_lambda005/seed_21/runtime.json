@@ -1,0 +1,7 @@
+{
+    "algorithm": "Grouped Simulated Annealing",
+    "seed": 21,
+    "runtime_seconds": 4176.7562386,
+    "runtime_minutes": 69.61260397666666,
+    "runtime_scope": "SA initialization, optimization loop, and saving final result artifacts; excludes data loading and baseline evaluation"
+}

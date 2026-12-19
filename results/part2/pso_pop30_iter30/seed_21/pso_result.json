@@ -1,0 +1,292 @@
+{
+    "algorithm": "Grouped Binary PSO",
+    "seed": 21,
+    "baseline_macro_f1": 0.7492091432656068,
+    "best_macro_f1": 0.7651563556440623,
+    "best_fitness": 0.7358880629611354,
+    "selected_group_indices": [
+        2,
+        3,
+        6,
+        9,
+        14,
+        15,
+        18,
+        23,
+        26,
+        32,
+        33,
+        37
+    ],
+    "selected_group_names": [
+        "dbytes",
+        "sttl",
+        "dloss",
+        "Spkts",
+        "dtcpb",
+        "smeansz",
+        "res_bdy_len",
+        "tcprtt",
+        "is_sm_ips_ports",
+        "ct_srv_dst",
+        "ct_dst_ltm",
+        "ct_dst_src_ltm"
+    ],
+    "selected_encoded_indices": [
+        2,
+        3,
+        6,
+        9,
+        14,
+        15,
+        18,
+        23,
+        26,
+        32,
+        33,
+        37
+    ],
+    "selected_encoded_names": [
+        "num__dbytes",
+        "num__sttl",
+        "num__dloss",
+        "num__Spkts",
+        "num__dtcpb",
+        "num__smeansz",
+        "num__res_bdy_len",
+        "num__tcprtt",
+        "num__is_sm_ips_ports",
+        "num__ct_srv_dst",
+        "num__ct_dst_ltm",
+        "num__ct_dst_src_ltm"
+    ],
+    "selected_group_count": 12,
+    "total_group_count": 41,
+    "selected_encoded_count": 12,
+    "total_encoded_count": 192,
+    "evaluation_requests": 900,
+    "unique_evaluations": 900,
+    "pso_config": {
+        "particles": 30,
+        "iterations": 30,
+        "w_max": 0.9,
+        "w_min": 0.4,
+        "c1": 1.5,
+        "c2": 1.5,
+        "v_max": 4.0,
+        "lambda": 0.1,
+        "rf_estimators": 50,
+        "fitness": "Macro-F1 - lambda * (selected_groups / total_groups)"
+    },
+    "history": [
+        {
+            "iteration": 1,
+            "best_fitness": 0.707696240794547,
+            "best_macro_f1": 0.7467206310384494,
+            "selected_groups": 16
+        },
+        {
+            "iteration": 2,
+            "inertia_weight": 0.9,
+            "best_fitness": 0.7164690425608108,
+            "best_macro_f1": 0.7579324571949572,
+            "selected_groups": 17
+        },
+        {
+            "iteration": 3,
+            "inertia_weight": 0.8827586206896552,
+            "best_fitness": 0.7269220376924355,
+            "best_macro_f1": 0.7610683791558501,
+            "selected_groups": 14
+        },
+        {
+            "iteration": 4,
+            "inertia_weight": 0.8655172413793104,
+            "best_fitness": 0.7269220376924355,
+            "best_macro_f1": 0.7610683791558501,
+            "selected_groups": 14
+        },
+        {
+            "iteration": 5,
+            "inertia_weight": 0.8482758620689655,
+            "best_fitness": 0.7269220376924355,
+            "best_macro_f1": 0.7610683791558501,
+            "selected_groups": 14
+        },
+        {
+            "iteration": 6,
+            "inertia_weight": 0.8310344827586207,
+            "best_fitness": 0.7284992082943103,
+            "best_macro_f1": 0.760206525367481,
+            "selected_groups": 13
+        },
+        {
+            "iteration": 7,
+            "inertia_weight": 0.8137931034482759,
+            "best_fitness": 0.7284992082943103,
+            "best_macro_f1": 0.760206525367481,
+            "selected_groups": 13
+        },
+        {
+            "iteration": 8,
+            "inertia_weight": 0.7965517241379311,
+            "best_fitness": 0.7286171559911309,
+            "best_macro_f1": 0.7554464242838138,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 9,
+            "inertia_weight": 0.7793103448275862,
+            "best_fitness": 0.7298751691115262,
+            "best_macro_f1": 0.7713385837456725,
+            "selected_groups": 17
+        },
+        {
+            "iteration": 10,
+            "inertia_weight": 0.7620689655172415,
+            "best_fitness": 0.7298751691115262,
+            "best_macro_f1": 0.7713385837456725,
+            "selected_groups": 17
+        },
+        {
+            "iteration": 11,
+            "inertia_weight": 0.7448275862068966,
+            "best_fitness": 0.7298751691115262,
+            "best_macro_f1": 0.7713385837456725,
+            "selected_groups": 17
+        },
+        {
+            "iteration": 12,
+            "inertia_weight": 0.7275862068965517,
+            "best_fitness": 0.7298751691115262,
+            "best_macro_f1": 0.7713385837456725,
+            "selected_groups": 17
+        },
+        {
+            "iteration": 13,
+            "inertia_weight": 0.710344827586207,
+            "best_fitness": 0.7298751691115262,
+            "best_macro_f1": 0.7713385837456725,
+            "selected_groups": 17
+        },
+        {
+            "iteration": 14,
+            "inertia_weight": 0.6931034482758621,
+            "best_fitness": 0.7298751691115262,
+            "best_macro_f1": 0.7713385837456725,
+            "selected_groups": 17
+        },
+        {
+            "iteration": 15,
+            "inertia_weight": 0.6758620689655173,
+            "best_fitness": 0.7298751691115262,
+            "best_macro_f1": 0.7713385837456725,
+            "selected_groups": 17
+        },
+        {
+            "iteration": 16,
+            "inertia_weight": 0.6586206896551724,
+            "best_fitness": 0.7298751691115262,
+            "best_macro_f1": 0.7713385837456725,
+            "selected_groups": 17
+        },
+        {
+            "iteration": 17,
+            "inertia_weight": 0.6413793103448275,
+            "best_fitness": 0.7298751691115262,
+            "best_macro_f1": 0.7713385837456725,
+            "selected_groups": 17
+        },
+        {
+            "iteration": 18,
+            "inertia_weight": 0.6241379310344828,
+            "best_fitness": 0.7298751691115262,
+            "best_macro_f1": 0.7713385837456725,
+            "selected_groups": 17
+        },
+        {
+            "iteration": 19,
+            "inertia_weight": 0.606896551724138,
+            "best_fitness": 0.7353044110326828,
+            "best_macro_f1": 0.7621336793253658,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 20,
+            "inertia_weight": 0.5896551724137931,
+            "best_fitness": 0.7353044110326828,
+            "best_macro_f1": 0.7621336793253658,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 21,
+            "inertia_weight": 0.5724137931034483,
+            "best_fitness": 0.7353044110326828,
+            "best_macro_f1": 0.7621336793253658,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 22,
+            "inertia_weight": 0.5551724137931034,
+            "best_fitness": 0.7353044110326828,
+            "best_macro_f1": 0.7621336793253658,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 23,
+            "inertia_weight": 0.5379310344827586,
+            "best_fitness": 0.7353044110326828,
+            "best_macro_f1": 0.7621336793253658,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 24,
+            "inertia_weight": 0.5206896551724138,
+            "best_fitness": 0.7353044110326828,
+            "best_macro_f1": 0.7621336793253658,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 25,
+            "inertia_weight": 0.503448275862069,
+            "best_fitness": 0.7353044110326828,
+            "best_macro_f1": 0.7621336793253658,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 26,
+            "inertia_weight": 0.48620689655172417,
+            "best_fitness": 0.7353044110326828,
+            "best_macro_f1": 0.7621336793253658,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 27,
+            "inertia_weight": 0.46896551724137936,
+            "best_fitness": 0.7353044110326828,
+            "best_macro_f1": 0.7621336793253658,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 28,
+            "inertia_weight": 0.4517241379310345,
+            "best_fitness": 0.7353044110326828,
+            "best_macro_f1": 0.7621336793253658,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 29,
+            "inertia_weight": 0.4344827586206897,
+            "best_fitness": 0.7353044110326828,
+            "best_macro_f1": 0.7621336793253658,
+            "selected_groups": 11
+        },
+        {
+            "iteration": 30,
+            "inertia_weight": 0.41724137931034483,
+            "best_fitness": 0.7358880629611354,
+            "best_macro_f1": 0.7651563556440623,
+            "selected_groups": 12
+        }
+    ]
+}
