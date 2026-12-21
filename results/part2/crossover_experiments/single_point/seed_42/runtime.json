@@ -1,0 +1,6 @@
+{
+    "crossover_type": "single_point",
+    "seed": 42,
+    "runtime_seconds": 1881.5332364,
+    "evaluation_count_unique": 632
+}

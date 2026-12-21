@@ -1,0 +1,13 @@
+algorithm,seed,final_best_fitness,threshold_final_minus_0.001,first_generation_or_iteration_within_0.001,history_length,source_file
+GA single-point,7,0.762660081008742,0.761660081008742,17,30,results\part2\pop30_gen30\seed_7\ga_result.json
+GA single-point,21,0.7592858086012998,0.7582858086012998,17,30,results\part2\pop30_gen30\seed_21\ga_result.json
+GA single-point,42,0.7651882899095217,0.7641882899095217,24,30,results\part2\pop30_gen30\seed_42\ga_result.json
+GA uniform,7,0.7702210492140015,0.7692210492140015,24,30,results\part2\crossover_experiments\uniform\seed_7\ga_result.json
+GA uniform,21,0.7765940607354718,0.7755940607354718,29,30,results\part2\crossover_experiments\uniform\seed_21\ga_result.json
+GA uniform,42,0.7709467433043453,0.7699467433043453,26,30,results\part2\crossover_experiments\uniform\seed_42\ga_result.json
+PSO,7,0.756973424443218,0.755973424443218,28,30,results\part2\pso_pop30_iter30_lambda005\seed_7\pso_result.json
+PSO,21,0.7579154974022886,0.7569154974022886,9,30,results\part2\pso_pop30_iter30_lambda005\seed_21\pso_result.json
+PSO,42,0.7596927945768839,0.7586927945768839,6,30,results\part2\pso_pop30_iter30_lambda005\seed_42\pso_result.json
+SA,7,0.7470714140169216,0.7460714140169216,844,900,results\part2\sa_30_30_lambda005\seed_7\sa_result.json
+SA,21,0.7562505704806743,0.7552505704806743,865,900,results\part2\sa_30_30_lambda005\seed_21\sa_result.json
+SA,42,0.7587337075367021,0.7577337075367021,845,900,results\part2\sa_30_30_lambda005\seed_42\sa_result.json

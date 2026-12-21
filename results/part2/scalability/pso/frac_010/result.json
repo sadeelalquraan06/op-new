@@ -1,0 +1,208 @@
+{
+  "algorithm": "PSO",
+  "fraction": 0.1,
+  "train_rows": 7340,
+  "validation_rows": 15873,
+  "seed": 42,
+  "runtime_seconds": 313.6600416179999,
+  "runtime_per_unique_evaluation_seconds": 0.34851115735333327,
+  "unique_evaluations": 900,
+  "evaluation_requests": 901,
+  "best_macro_f1": 0.746240480111796,
+  "best_fitness": 0.7291673093800887,
+  "baseline_all_features_macro_f1": 0.7365121895568916,
+  "selected_group_count": 14,
+  "selected_encoded_count": 14,
+  "selected_group_names": [
+    "sbytes",
+    "sttl",
+    "dttl",
+    "dloss",
+    "Dload",
+    "Spkts",
+    "Dpkts",
+    "smeansz",
+    "trans_depth",
+    "Sintpkt",
+    "ct_flw_http_mthd",
+    "ct_srv_dst",
+    "ct_dst_ltm",
+    "ct_dst_sport_ltm"
+  ],
+  "selected_group_indices": [
+    1,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10,
+    15,
+    17,
+    21,
+    28,
+    32,
+    33,
+    36
+  ],
+  "config": {
+    "lambda": 0.05,
+    "rf_estimators": 50,
+    "generations": 30,
+    "iterations_pso": 30,
+    "iterations_sa": 900
+  },
+  "timing_scope": "optimization loop only; excludes data loading, subsampling and the all-features baseline",
+  "history": [
+    {
+      "step": 1,
+      "best_fitness": 0.712093203842997,
+      "step_type": "iteration"
+    },
+    {
+      "step": 2,
+      "best_fitness": 0.7151516021025809,
+      "step_type": "iteration"
+    },
+    {
+      "step": 3,
+      "best_fitness": 0.7151516021025809,
+      "step_type": "iteration"
+    },
+    {
+      "step": 4,
+      "best_fitness": 0.7162659755526437,
+      "step_type": "iteration"
+    },
+    {
+      "step": 5,
+      "best_fitness": 0.7228601152678457,
+      "step_type": "iteration"
+    },
+    {
+      "step": 6,
+      "best_fitness": 0.7228601152678457,
+      "step_type": "iteration"
+    },
+    {
+      "step": 7,
+      "best_fitness": 0.7228601152678457,
+      "step_type": "iteration"
+    },
+    {
+      "step": 8,
+      "best_fitness": 0.7260685305326041,
+      "step_type": "iteration"
+    },
+    {
+      "step": 9,
+      "best_fitness": 0.7260685305326041,
+      "step_type": "iteration"
+    },
+    {
+      "step": 10,
+      "best_fitness": 0.7260685305326041,
+      "step_type": "iteration"
+    },
+    {
+      "step": 11,
+      "best_fitness": 0.7260685305326041,
+      "step_type": "iteration"
+    },
+    {
+      "step": 12,
+      "best_fitness": 0.7260685305326041,
+      "step_type": "iteration"
+    },
+    {
+      "step": 13,
+      "best_fitness": 0.7281373218220967,
+      "step_type": "iteration"
+    },
+    {
+      "step": 14,
+      "best_fitness": 0.7281373218220967,
+      "step_type": "iteration"
+    },
+    {
+      "step": 15,
+      "best_fitness": 0.7281373218220967,
+      "step_type": "iteration"
+    },
+    {
+      "step": 16,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 17,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 18,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 19,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 20,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 21,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 22,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 23,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 24,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 25,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 26,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 27,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 28,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 29,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    },
+    {
+      "step": 30,
+      "best_fitness": 0.7291673093800887,
+      "step_type": "iteration"
+    }
+  ]
+}

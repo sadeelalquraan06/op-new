@@ -1,0 +1,7 @@
+{
+    "algorithm": "Grouped Binary PSO",
+    "seed": 42,
+    "optimization_runtime_seconds": 4319.8457554999995,
+    "optimization_runtime_minutes": 71.99742925833333,
+    "runtime_definition": "Includes PSO initialization, optimization loop, and saving final results; excludes data loading and baseline evaluation."
+}

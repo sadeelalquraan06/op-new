@@ -1,0 +1,278 @@
+{
+    "selected_group_indices": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        15,
+        16,
+        17,
+        18,
+        24,
+        27,
+        30,
+        32
+    ],
+    "selected_group_names": [
+        "sbytes",
+        "dbytes",
+        "sttl",
+        "sloss",
+        "Dload",
+        "Spkts",
+        "Dpkts",
+        "swin",
+        "smeansz",
+        "dmeansz",
+        "trans_depth",
+        "res_bdy_len",
+        "synack",
+        "ct_state_ttl",
+        "ct_ftp_cmd",
+        "ct_srv_dst"
+    ],
+    "selected_encoded_indices": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        15,
+        16,
+        17,
+        18,
+        24,
+        27,
+        30,
+        32
+    ],
+    "selected_encoded_names": [
+        "num__sbytes",
+        "num__dbytes",
+        "num__sttl",
+        "num__sloss",
+        "num__Dload",
+        "num__Spkts",
+        "num__Dpkts",
+        "num__swin",
+        "num__smeansz",
+        "num__dmeansz",
+        "num__trans_depth",
+        "num__res_bdy_len",
+        "num__synack",
+        "num__ct_state_ttl",
+        "num__ct_ftp_cmd",
+        "num__ct_srv_dst"
+    ],
+    "baseline_macro_f1": 0.7477158969841324,
+    "best_macro_f1": 0.7845751693150349,
+    "best_fitness": 0.7767702912662544,
+    "selected_group_count": 16,
+    "original_group_count": 41,
+    "selected_encoded_column_count": 16,
+    "original_encoded_column_count": 192,
+    "ga_config": {
+        "population_size": 30,
+        "generations": 30,
+        "tournament_size": 3,
+        "crossover_rate": 0.8,
+        "mutation_rate": 0.024390243902439025,
+        "elite_size": 2,
+        "lambda": 0.02,
+        "random_seed": 42,
+        "classifier": "RandomForestClassifier",
+        "n_estimators": 50,
+        "evaluation_metric": "Macro-F1",
+        "chromosome_length": 41,
+        "selection_unit": "Original feature groups"
+    },
+    "history": [
+        {
+            "gen": 1,
+            "best": 0.7490961474237053,
+            "mean": 0.7317360358126065,
+            "n_groups": 16
+        },
+        {
+            "gen": 2,
+            "best": 0.7490961474237053,
+            "mean": 0.7394375694154882,
+            "n_groups": 16
+        },
+        {
+            "gen": 3,
+            "best": 0.7518053597197264,
+            "mean": 0.7426250519806191,
+            "n_groups": 16
+        },
+        {
+            "gen": 4,
+            "best": 0.7541761131656983,
+            "mean": 0.7445490271603667,
+            "n_groups": 19
+        },
+        {
+            "gen": 5,
+            "best": 0.7562241080095788,
+            "mean": 0.7469145257369473,
+            "n_groups": 18
+        },
+        {
+            "gen": 6,
+            "best": 0.7635089946214602,
+            "mean": 0.7504922050010788,
+            "n_groups": 17
+        },
+        {
+            "gen": 7,
+            "best": 0.7635089946214602,
+            "mean": 0.7526464366376808,
+            "n_groups": 17
+        },
+        {
+            "gen": 8,
+            "best": 0.7665612654084367,
+            "mean": 0.7560035866222421,
+            "n_groups": 15
+        },
+        {
+            "gen": 9,
+            "best": 0.7673107263487023,
+            "mean": 0.759569166806512,
+            "n_groups": 17
+        },
+        {
+            "gen": 10,
+            "best": 0.7723860977229381,
+            "mean": 0.7627048028153619,
+            "n_groups": 16
+        },
+        {
+            "gen": 11,
+            "best": 0.7723860977229381,
+            "mean": 0.7636280638806482,
+            "n_groups": 16
+        },
+        {
+            "gen": 12,
+            "best": 0.7729046211302903,
+            "mean": 0.7652409347002734,
+            "n_groups": 15
+        },
+        {
+            "gen": 13,
+            "best": 0.7729046211302903,
+            "mean": 0.7662447159210071,
+            "n_groups": 15
+        },
+        {
+            "gen": 14,
+            "best": 0.7729046211302903,
+            "mean": 0.7644338100737624,
+            "n_groups": 15
+        },
+        {
+            "gen": 15,
+            "best": 0.7729046211302903,
+            "mean": 0.7645164237766131,
+            "n_groups": 15
+        },
+        {
+            "gen": 16,
+            "best": 0.7737510995706048,
+            "mean": 0.7664577182169278,
+            "n_groups": 16
+        },
+        {
+            "gen": 17,
+            "best": 0.7737510995706048,
+            "mean": 0.7681190426439554,
+            "n_groups": 16
+        },
+        {
+            "gen": 18,
+            "best": 0.7752772479424044,
+            "mean": 0.7677225222463839,
+            "n_groups": 15
+        },
+        {
+            "gen": 19,
+            "best": 0.7752772479424044,
+            "mean": 0.7688409642583377,
+            "n_groups": 15
+        },
+        {
+            "gen": 20,
+            "best": 0.7752772479424044,
+            "mean": 0.7689605360373132,
+            "n_groups": 15
+        },
+        {
+            "gen": 21,
+            "best": 0.7752772479424044,
+            "mean": 0.7667833366023967,
+            "n_groups": 15
+        },
+        {
+            "gen": 22,
+            "best": 0.7752772479424044,
+            "mean": 0.7704092505721684,
+            "n_groups": 15
+        },
+        {
+            "gen": 23,
+            "best": 0.7752772479424044,
+            "mean": 0.7683938780786363,
+            "n_groups": 15
+        },
+        {
+            "gen": 24,
+            "best": 0.7767702912662544,
+            "mean": 0.7692515114230262,
+            "n_groups": 16
+        },
+        {
+            "gen": 25,
+            "best": 0.7767702912662544,
+            "mean": 0.7702881985297947,
+            "n_groups": 16
+        },
+        {
+            "gen": 26,
+            "best": 0.7767702912662544,
+            "mean": 0.7711518927043516,
+            "n_groups": 16
+        },
+        {
+            "gen": 27,
+            "best": 0.7767702912662544,
+            "mean": 0.770287948745752,
+            "n_groups": 16
+        },
+        {
+            "gen": 28,
+            "best": 0.7767702912662544,
+            "mean": 0.7701867566794379,
+            "n_groups": 16
+        },
+        {
+            "gen": 29,
+            "best": 0.7767702912662544,
+            "mean": 0.7701049559210005,
+            "n_groups": 16
+        },
+        {
+            "gen": 30,
+            "best": 0.7767702912662544,
+            "mean": 0.7698781083245871,
+            "n_groups": 16
+        }
+    ]
+}
