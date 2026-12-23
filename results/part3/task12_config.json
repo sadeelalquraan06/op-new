@@ -1,0 +1,20 @@
+{
+    "Model": "Multinomial Logistic Regression",
+    "Training_samples": 73404,
+    "Validation_samples": 15873,
+    "Number_of_features": 11,
+    "Number_of_classes": 5,
+    "Random_state": 42,
+    "GD_epochs": 200,
+    "GD_learning_rate": 0.1,
+    "L2_regularization": 0.0001,
+    "SGD_epochs": 200,
+    "SGD_learning_rate": 0.01,
+    "Newton_solver": "newton-cg",
+    "Newton_alpha": 7.340400000000001,
+    "Newton_max_iterations": 200,
+    "Newton_tolerance": 0.0001,
+    "Scaler": "StandardScaler fitted on training data only",
+    "SGD_learning_rate_type": "constant",
+    "SGD_alpha": 0.0001
+}

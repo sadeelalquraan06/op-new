@@ -1,0 +1,2 @@
+Dataset,Threshold,Actual_Unknown,Detected_Unknown,True_Negative,False_Positive,False_Negative,True_Positive,Known_False_Alarm_Rate,Unknown_Precision,Unknown_Recall,Unknown_F1,Accuracy
+New Data - Unknown Detection,0.8154981549815498,2446,1781,274383,12663,665,1781,0.044114880541794695,0.12330379396289116,0.7281275551921504,0.2108940201302546,0.953960731211916

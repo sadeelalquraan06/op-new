@@ -1,0 +1,10 @@
+{
+  "Chi_Square": 22885.220867445038,
+  "P_Value": 0.0,
+  "Degrees_of_Freedom": 4,
+  "Cramers_V": 0.2060657117296006,
+  "Old_Known_Samples": 251898,
+  "New_Known_Samples": 287046,
+  "Excluded_Label": 5,
+  "Method": "Chi-square test of independence on class counts"
+}

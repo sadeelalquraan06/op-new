@@ -1,0 +1,31 @@
+Actual_Class,Scenario,Predicted_0,Predicted_1,Predicted_2,Predicted_3,Predicted_4
+Actual_0,P(X) - Covariate Shift,225542,28,711,4281,193
+Actual_1,P(X) - Covariate Shift,10,41037,217,291,37
+Actual_2,P(X) - Covariate Shift,52,92,5286,2190,203
+Actual_3,P(X) - Covariate Shift,68,19,196,3497,59
+Actual_4,P(X) - Covariate Shift,16,45,972,1674,330
+Actual_0,P(Y) - Label Distribution Shift,225542,28,711,4281,193
+Actual_1,P(Y) - Label Distribution Shift,10,41037,217,291,37
+Actual_2,P(Y) - Label Distribution Shift,52,92,5286,2190,203
+Actual_3,P(Y) - Label Distribution Shift,68,19,196,3497,59
+Actual_4,P(Y) - Label Distribution Shift,16,45,972,1674,330
+Actual_0,P(Y|X) - 0% Label Flip,225542,28,711,4281,193
+Actual_1,P(Y|X) - 0% Label Flip,10,41037,217,291,37
+Actual_2,P(Y|X) - 0% Label Flip,52,92,5286,2190,203
+Actual_3,P(Y|X) - 0% Label Flip,68,19,196,3497,59
+Actual_4,P(Y|X) - 0% Label Flip,16,45,972,1674,330
+Actual_0,P(Y|X) - 15% Label Flip,224346,51,1136,2149,382
+Actual_1,P(Y|X) - 15% Label Flip,1206,14406,396,3913,79
+Actual_2,P(Y|X) - 15% Label Flip,41,26680,3444,426,81
+Actual_3,P(Y|X) - 15% Label Flip,15,65,1974,1949,147
+Actual_4,P(Y|X) - 15% Label Flip,80,19,432,3496,133
+Actual_0,P(Y|X) - 30% Label Flip,200880,45,973,1674,330
+Actual_1,P(Y|X) - 30% Label Flip,24664,28,710,4281,193
+Actual_2,P(Y|X) - 30% Label Flip,40,41037,217,291,37
+Actual_3,P(Y|X) - 30% Label Flip,22,92,5286,2190,203
+Actual_4,P(Y|X) - 30% Label Flip,82,19,196,3497,59
+Actual_0,P(Y|X) - 45% Label Flip,157824,45,972,1674,330
+Actual_1,P(Y|X) - 45% Label Flip,67720,28,711,4281,193
+Actual_2,P(Y|X) - 45% Label Flip,40,41037,217,291,37
+Actual_3,P(Y|X) - 45% Label Flip,22,92,5286,2190,203
+Actual_4,P(Y|X) - 45% Label Flip,82,19,196,3497,59

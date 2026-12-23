@@ -1,0 +1,45 @@
+{
+    "candidate": "GA-Consensus-11",
+    "selected_group_names": [
+        "sbytes",
+        "dbytes",
+        "sttl",
+        "sloss",
+        "dloss",
+        "ct_srv_dst",
+        "Spkts",
+        "swin",
+        "smeansz",
+        "Djit",
+        "dmeansz"
+    ],
+    "selected_encoded_names": [
+        "num__sbytes",
+        "num__dbytes",
+        "num__sttl",
+        "num__sloss",
+        "num__dloss",
+        "num__ct_srv_dst",
+        "num__Spkts",
+        "num__swin",
+        "num__smeansz",
+        "num__Djit",
+        "num__dmeansz"
+    ],
+    "selected_encoded_indices": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        32,
+        9,
+        11,
+        15,
+        20,
+        16
+    ],
+    "n_selected_features": 11,
+    "validation_mean_macro_f1": 0.7798587110067153,
+    "validation_std_macro_f1": 0.0014057249643520424
+}

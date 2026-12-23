@@ -1,0 +1,17 @@
+{
+    "algorithm": "Particle Swarm Optimization",
+    "objective": "1 - validation_macro_f1",
+    "best_objective": 0.21186518073399185,
+    "best_validation_macro_f1": 0.7881348192660081,
+    "best_hyperparameters": {
+        "n_estimators": 271,
+        "max_depth": 30,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1
+    },
+    "particles": 8,
+    "iterations": 8,
+    "unique_evaluations": 60,
+    "total_particle_evaluations": 64,
+    "random_seed": 42
+}

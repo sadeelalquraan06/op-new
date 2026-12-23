@@ -1,0 +1,34 @@
+{
+    "Training_samples": 73404,
+    "Validation_samples": 15873,
+    "Features": 11,
+    "Classes": 5,
+    "Random_state": 42,
+    "Model": "Multinomial Logistic Regression",
+    "GD_method": "Batch Gradient Descent",
+    "GD_learning_rates": [
+        0.01,
+        0.05,
+        0.1
+    ],
+    "GD_epochs": 200,
+    "SGD_method": "SGDClassifier with partial_fit",
+    "SGD_learning_rates": [
+        0.001,
+        0.01,
+        0.05
+    ],
+    "SGD_epochs": 200,
+    "Newton_method": "LogisticRegression with newton-cg solver",
+    "Newton_L2_values": [
+        1e-05,
+        0.0001,
+        0.001
+    ],
+    "Newton_max_iterations": 200,
+    "Newton_tolerance": 0.0001,
+    "Default_L2_for_GD_SGD": 0.0001,
+    "Scaler": "StandardScaler fitted on training data only",
+    "Evaluation": "Same fixed training and validation split",
+    "Runtime": "Training time only; validation evaluation excluded for all optimizers"
+}

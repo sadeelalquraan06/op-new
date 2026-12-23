@@ -1,0 +1,17 @@
+{
+  "model": "RandomForestClassifier",
+  "model_parameters": {
+    "n_estimators": 271,
+    "max_depth": 30,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "training_samples": 89277,
+  "evaluation_samples": 287046,
+  "excluded_class": 5,
+  "excluded_class_reason": "Emerging class evaluated separately",
+  "covariate_shift_and_label_shift": "Both evaluated on the same new known-class window; the shift types are distinguished by the Part 1 distribution analyses.",
+  "concept_drift": "Evaluated on known_idx using the four supplied label variants."
+}
