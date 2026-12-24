@@ -200,7 +200,7 @@ print("\n========== NEWTON-CG METHOD ==========")
 
 newton = LogisticRegression(
     solver="newton-cg",
-    alpha=n_samples * L2,
+    C=1.0 / (n_samples * L2),
     max_iter=200,
     tol=1e-4,
     random_state=RANDOM_STATE
