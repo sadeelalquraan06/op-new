@@ -1,10 +1,12 @@
 {
-  "Chi_Square": 22885.220867445038,
+  "Chi_Square": 190555.5249441972,
   "P_Value": 0.0,
   "Degrees_of_Freedom": 4,
-  "Cramers_V": 0.2060657117296006,
-  "Old_Known_Samples": 251898,
-  "New_Known_Samples": 287046,
+  "Cramers_V": 0.2750203826452502,
+  "Old_Known_Samples": 1084137,
+  "New_Known_Samples": 1435232,
   "Excluded_Label": 5,
-  "Method": "Chi-square test of independence on class counts"
+  "Source": "results/part1/label_shift_py.csv (full old/new counts, before the Normal cap)",
+  "Method": "Chi-square test of independence on class counts (5 known classes, Reconnaissance excluded)",
+  "P_Value_Note": "0.0 means below numerical precision, not exactly zero"
 }
