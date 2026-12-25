@@ -1,0 +1,17 @@
+{
+    "algorithm": "Genetic Algorithm",
+    "objective": "1 - validation_macro_f1",
+    "best_objective": 0.21298274645039306,
+    "best_validation_macro_f1": 0.7870172535496069,
+    "best_hyperparameters": {
+        "n_estimators": 153,
+        "max_depth": 20,
+        "min_samples_split": 3,
+        "min_samples_leaf": 1
+    },
+    "population_size": 8,
+    "generations": 8,
+    "total_candidate_evaluations": 64,
+    "unique_evaluations": 43,
+    "random_seed": 42
+}

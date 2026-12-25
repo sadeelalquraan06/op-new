@@ -5,22 +5,27 @@ from pathlib import Path
 from scipy.stats import chi2_contingency
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = np.load(ROOT / "results/part3/selected_data.npz")
+OUT = ROOT / "results/part3"
 
-y_old = np.concatenate([
-    DATA["y_train"],
-    DATA["y_val"],
-    DATA["y_old_test"]
-])
+# Source: Part 1 label-shift analysis (results/part1/label_shift_py.csv).
+# Old counts are the FULL old-period counts (before the Normal cap that was
+# applied to train/val), and new counts are the FULL new-period counts.
+# NOTE: do NOT rebuild "old" from train + val + old_test: Normal is capped in
+# train/val (60,000 / 13,000) but not in old_test, which understates the
+# Normal share of the old period (92.4% instead of 98.23%) and shrinks the
+# measured shift (chi2 = 22,885 / V = 0.206 instead of 190,556 / 0.275).
+SOURCE = ROOT / "results/part1/label_shift_py.csv"
+CLASS_NAMES = ["Normal", "Generic", "Exploits", "Fuzzers", "DoS"]
 
-y_new = DATA["y_new"]
+part1 = pd.read_csv(SOURCE, nrows=len(CLASS_NAMES)).set_index("attack_cat")
+part1 = part1.loc[CLASS_NAMES]
 
-# Exclude emerging class (label 5), evaluated separately
+# Emerging class (Reconnaissance, label 5) is excluded: known classes only.
 known_labels = [0, 1, 2, 3, 4]
 
 counts = pd.DataFrame({
-    "Old_Count": [(y_old == label).sum() for label in known_labels],
-    "New_Count": [(y_new == label).sum() for label in known_labels]
+    "Old_Count": part1["old_count"].astype(int).values,
+    "New_Count": part1["new_count"].astype(int).values
 }, index=known_labels)
 
 counts.index.name = "Class_Label"
@@ -34,7 +39,6 @@ cramers_v = np.sqrt(
     chi2 / (n * (min(counts.shape) - 1))
 )
 
-OUT = ROOT / "results/part3"
 counts.to_csv(OUT / "task11_label_distribution_counts.csv")
 percentages.to_csv(OUT / "task11_label_distribution_percentages.csv")
 
@@ -46,7 +50,9 @@ summary = {
     "Old_Known_Samples": int(counts["Old_Count"].sum()),
     "New_Known_Samples": int(counts["New_Count"].sum()),
     "Excluded_Label": 5,
-    "Method": "Chi-square test of independence on class counts"
+    "Source": "results/part1/label_shift_py.csv (full old/new counts, before the Normal cap)",
+    "Method": "Chi-square test of independence on class counts (5 known classes, Reconnaissance excluded)",
+    "P_Value_Note": "0.0 means below numerical precision, not exactly zero"
 }
 
 with open(OUT / "task11_label_distribution_test.json", "w") as f:

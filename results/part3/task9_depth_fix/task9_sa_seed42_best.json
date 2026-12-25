@@ -1,0 +1,17 @@
+{
+    "algorithm": "Simulated Annealing",
+    "objective": "1 - validation_macro_f1",
+    "best_objective": 0.2179131978871861,
+    "best_validation_macro_f1": 0.7820868021128139,
+    "best_hyperparameters": {
+        "n_estimators": 73,
+        "max_depth": 20,
+        "min_samples_split": 9,
+        "min_samples_leaf": 2
+    },
+    "maximum_evaluations": 64,
+    "unique_evaluations": 59,
+    "initial_temperature": 0.01,
+    "final_temperature": 0.0005,
+    "random_seed": 42
+}

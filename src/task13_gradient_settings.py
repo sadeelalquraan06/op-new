@@ -239,7 +239,7 @@ for l2_value in NEWTON_L2:
 
     model = LogisticRegression(
         solver="newton-cg",
-        alpha=n_samples * l2_value,
+        C=1.0 / (n_samples * l2_value),
         max_iter=MAX_ITER,
         tol=1e-4,
         random_state=RANDOM_STATE

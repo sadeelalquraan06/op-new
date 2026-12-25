@@ -1,0 +1,5 @@
+Effect,Delta_Macro_F1,Delta_Accuracy
+"P(Y) shift alone, old features (B - A)",0.0018666242366202068,-0.016652196961032262
+"P(X) shift alone, old class mix (C - A)",-0.15603525630555815,-0.019847015705950266
+P(Y) shift on the new window (D - C),0.07285798170560287,-0.014277817097420709
+Combined P(X) + P(Y) (D - A),-0.08317727459995528,-0.034124832803370975
