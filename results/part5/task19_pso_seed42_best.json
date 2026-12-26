@@ -1,22 +1,23 @@
 {
-    "algorithm": "Particle Swarm Optimization (XAI Dataset)",
-    "objective": "1 - validation_macro_f1",
-    "best_objective": 0.08193530380137815,
-    "best_validation_macro_f1": 0.9180646961986219,
-    "best_validation_accuracy": 0.9868984630889392,
-    "best_validation_macro_precision": 0.9367951274159385,
-    "best_validation_macro_recall": 0.906058402860349,
-    "best_train_macro_f1": 0.881854822437836,
+    "algorithm": "Particle Swarm Optimization (XAI Dataset - Clean Val SHAP)",
+    "objective": "1 - clean_validation_macro_f1",
+    "best_objective": 0.2262812876463306,
+    "best_validation_macro_f1": 0.7737187123536694,
+    "best_validation_accuracy": 0.9687578735197783,
+    "best_validation_macro_precision": 0.7868657072180196,
+    "best_validation_macro_recall": 0.7703148687792624,
+    "best_train_macro_f1": 0.892574808968947,
+    "overfitting_gap_train_minus_val": 0.11885609661527763,
     "best_hyperparameters": {
-        "n_estimators": 174,
-        "max_depth": 5,
+        "n_estimators": 281,
+        "max_depth": 15,
         "min_samples_split": 20,
-        "min_samples_leaf": 10
+        "min_samples_leaf": 8
     },
     "particles": 8,
     "iterations": 8,
-    "unique_evaluations": 57,
+    "unique_evaluations": 60,
     "total_particle_evaluations": 64,
-    "total_runtime_seconds": 46.019578399835154,
+    "total_runtime_seconds": 75.14583119982854,
     "random_seed": 42
 }

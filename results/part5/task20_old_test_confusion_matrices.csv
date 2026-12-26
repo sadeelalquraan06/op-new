@@ -4,11 +4,21 @@ Original model,Actual_Generic,0,109,3,1,0
 Original model,Actual_Exploits,0,0,64,16,1
 Original model,Actual_Fuzzers,0,0,14,62,0
 Original model,Actual_DoS,0,0,10,5,3
+Original (25% size-matched),Actual_Normal,15935,0,8,32,0
+Original (25% size-matched),Actual_Generic,0,108,2,2,1
+Original (25% size-matched),Actual_Exploits,0,1,62,11,7
+Original (25% size-matched),Actual_Fuzzers,0,0,6,67,3
+Original (25% size-matched),Actual_DoS,0,2,11,3,2
 Optimized model,Actual_Normal,15940,0,6,28,1
 Optimized model,Actual_Generic,0,111,2,0,0
 Optimized model,Actual_Exploits,0,1,64,13,3
 Optimized model,Actual_Fuzzers,3,0,10,63,0
 Optimized model,Actual_DoS,0,2,5,6,5
+Optimized (25% size-matched),Actual_Normal,15938,1,7,28,1
+Optimized (25% size-matched),Actual_Generic,0,108,2,1,2
+Optimized (25% size-matched),Actual_Exploits,0,1,61,14,5
+Optimized (25% size-matched),Actual_Fuzzers,2,0,8,66,0
+Optimized (25% size-matched),Actual_DoS,0,2,5,8,3
 XAI-based retrained model,Actual_Normal,15941,0,8,25,1
 XAI-based retrained model,Actual_Generic,0,111,2,0,0
 XAI-based retrained model,Actual_Exploits,0,1,61,14,5
@@ -16,6 +26,6 @@ XAI-based retrained model,Actual_Fuzzers,6,0,4,66,0
 XAI-based retrained model,Actual_DoS,0,2,4,6,6
 XAI-based optimized model,Actual_Normal,15942,0,8,24,1
 XAI-based optimized model,Actual_Generic,0,111,2,0,0
-XAI-based optimized model,Actual_Exploits,0,0,62,15,4
-XAI-based optimized model,Actual_Fuzzers,4,0,5,67,0
-XAI-based optimized model,Actual_DoS,0,0,6,6,6
+XAI-based optimized model,Actual_Exploits,0,1,62,14,4
+XAI-based optimized model,Actual_Fuzzers,5,0,4,67,0
+XAI-based optimized model,Actual_DoS,0,1,3,6,8

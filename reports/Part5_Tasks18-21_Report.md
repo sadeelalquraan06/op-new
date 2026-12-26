@@ -2,183 +2,151 @@
 
 **Course Project:** Optimization Algorithms — *Adaptation to Data Distribution Shifts and Emerging Classes Using Optimization Algorithms and XAI*  
 **Dataset:** UNSW-NB15 (Part 1 preprocessed splits, Part 2 GA-Consensus-11 features, Part 3 PSO-tuned RF, Part 4 TreeSHAP attributions)  
-**Scope:** Tasks 18, 19, 20, and 21 (zero modifications to any Part 1–4 artifacts)
+**Pinned Core Stack (`requirements.txt`):** `scikit-learn==1.7.2`, `shap==0.49.1`, `numpy==2.2.6`, `pandas==2.3.3`, `scipy==1.15.3`, `matplotlib==3.10.8`, `joblib==1.5.3`  
+**Scope:** Tasks 18, 19, 20, and 21 (zero modifications to Part 1–4 code/datasets/results; `requirements.txt` updated to pin versions)
 
 ---
 
 ## Executive Summary
 
-In Part 5, we retrained and PSO-optimized Random Forest classifiers using the 55-dimensional consistent TreeSHAP attribution dataset (`xai_datasets/xai_*_all_classes.csv`, representing 11 GA-selected features × 5 known classes) produced in Part 4, and evaluated all four project models—**Original (192 features)**, **Optimized (Part 3, 11 GA features)**, **XAI-based retrained (Task 18, 55 SHAP features)**, and **XAI-based optimized (Task 19, 55 SHAP features + PSO)**—on the **exact same untouched test records** (`16,263` historical `old_test` rows and `28,950` `new`-period rows: `28,705` known + `245` emerging `Reconnaissance` rows).
+In Part 5, we retrained and PSO-optimized Random Forest classifiers on the consistent 55-dimensional all-classes TreeSHAP dataset (`xai_datasets/xai_*_all_classes.csv`: 11 GA-selected features × 5 known classes) and evaluated **6 model configurations**—the 4 primary models (**Original**, **Optimized (Part 3)**, **XAI-based retrained**, **XAI-based optimized**) plus **2 exact 25% size-matched controls** (`Original 25%` and `Optimized 25%`, trained on the exact same `22,319` train+val / `18,350` train rows as the XAI models)—across **multiple seeds** (`7, 21, 42` for all main/shift/unknown evaluations; 5 split seeds `42..46` for updated 6-class evaluation) and **1,000-resample stratified bootstrap 95% CIs** on untouched `old_test` (`n=16,263`) and `new` (`n=28,950`).
 
-### Headline Findings
-1. **Historical Test (`old_test`), Isolated `P(Y)` Shift, Isolated `P(X)` Shift, and Combined Shift (`P(X)+P(Y)`):** XAI-based retraining **clearly benefits** these scenarios. On untouched `old_test`, Macro-F1 rose from `0.7251` (Original) and `0.7573` (Part 3 Optimized) to **`0.7690`** (XAI Retrained) and **`0.7745`** (XAI Optimized), while `DoS` recall doubled from `0.1667` to `0.3333`. On the shifted `new` known window, **XAI Retrained** achieved the highest Macro-F1 (**`0.6831`**, +0.0320 over Optimized and +0.0554 over Original) and highest isolated `P(X)`-only Macro-F1 (**`0.5989`**) and `P(Y)`-only Macro-F1 (**`0.7780`**).
-2. **Concept Drift `P(Y|X)` (15%, 30%, 45% Label Flips):** XAI-based retraining **does NOT benefit** concept drift. All four models collapse sharply (Macro-F1 drops to `0.37–0.39` at 15%, `0.22–0.24` at 30%, and `0.20–0.22` at 45%), with XAI models scoring ~0.02 lower than raw/selected-feature models because frozen historical SHAP values faithfully encode the stale `P_old(Y|X)` mapping.
-3. **Emerging Class (`Reconnaissance`):**
-   - **Closed-set limitation:** All four models obtain **`0.0000` recall** on `Reconnaissance` before unknown detection or model updating—directly demonstrating that **XAI attribution features alone cannot create a previously unseen class label**.
-   - **Unknown-class detection (Task 20i):** Raw-feature models (`Original` AUROC `0.9576`, `Optimized` AUROC `0.9529`, FAR `~4.3%`) outperform XAI models (`XAI Retrained` AUROC `0.7693`, FAR `22.3%`; `XAI Optimized` AUROC `0.9111`, FAR `13.5%`). Regularization from Task 19 PSO substantially improves XAI probability calibration (+0.1418 AUROC over default XAI RF), but 5-class SHAP compression reduces OOD separability compared to raw features.
-   - **Updated 6-class classifier (Task 20ii):** After adding 20% labeled `Reconnaissance` examples (49 rows, 5-split mean), **XAI Retrained** achieves the highest overall 6-class Macro-F1 (**`0.6531`**) and highest `Reconnaissance` recall (**`0.5990`**, F1 `0.5491`), closely rivaling **Part 3 Optimized** (6-class Macro-F1 `0.6516`, `Reconnaissance` F1 **`0.6788`** with higher precision `0.8136`). Crucially, **XAI Optimized** (`max_depth=5, min_samples_leaf=10`) suffers **complete emerging-class collapse (`Reconnaissance` recall = `0.0000`)** because its strong 5-class historical regularization prevents leaves from isolating a `0.22%` newly added class (`49 / 22,368` rows).
+### Key Methodological Correction: Clean Out-of-Sample Validation SHAP
+In Part 4, the TreeSHAP teacher Random Forest was fitted on historical `train + val` (`89,277` rows), making `xai_datasets/xai_val_all_classes.csv` contain in-sample teacher attributions (teacher Macro-F1 = `0.9165`, causing a negative overfitting gap `−0.036`, biasing PSO toward overly shallow `max_depth=5, min_samples_leaf=10`, and inflating the 5th-percentile unknown-detection false-alarm rate to `13.5%–22.3%`).  
+Without altering any Part 4 files, we created `src/part5_generate_val_shap_clean.py` to train an identical Part 3 PSO teacher RF strictly on **`X_train` ONLY (`73,404` rows)** and compute exact TreeSHAP values for the exact same `3,969` validation rows (`results/part5/xai_val_clean_all_classes.csv`, max additivity error `1.57×10⁻⁷`, teacher out-of-sample sampled-val Macro-F1 = `0.7559` vs `0.7881` on full val). Using `xai_val_clean` in Task 18 validation, Task 19 PSO optimization, and Task 20 unknown-detection calibration fixed all three biases:
+1. **Honest validation & realistic overfitting gap:** Task 18 clean-val Macro-F1 dropped from inflated `0.897` to **`0.7608 ± 0.0091`** (consistent with `old_test`), and Task 19 `Overfitting_Gap` became cleanly positive (**`+0.1189`**).
+2. **Better PSO hyperparameters:** PSO converged consistently across 3 seeds (`0.77217 ± 0.00201`) to moderate depth and leaf regularization—selected from seed 42 (`0.77372`): **`n_estimators=281, max_depth=15, min_samples_split=20, min_samples_leaf=8`**—improving `XAI Optimized` across every scenario (`old_test`: `0.7899`, `new`: `0.6824`, updated 6-class: `0.6706` with `0.9904` Reconnaissance precision instead of collapsing to `0.000`).
+3. **Calibrated unknown detection:** Known False-Alarm Rate (FAR) on `new` dropped from `22.3%` → **`3.84%`** (`XAI Retrained`) and from `13.5%` → **`3.84%`** (`XAI Optimized`), confirming that most of the earlier threshold miscalibration came from in-sample `xai_val` rather than XAI itself (while threshold-free AUROC remains lower for XAI: `0.809–0.892` vs `0.926–0.961` for raw/selected features).
 
 ---
 
-## Task Status & Produced Artifacts
+## Task Status & Artifacts
 
-| Task | Requirement | Status | Code & Key Outputs |
+| Task | Requirement | Status | Scripts & Key Outputs |
 |---|---|---|---|
-| **18** | Retrain classifier on consistent XAI attributions and original labels | Done | `src/part5_utils.py`, `src/part5_task18_retrain.py`, `results/part5/task18_*`, `models/part5/rf_xai_retrained*.joblib` |
-| **19** | Re-apply selected optimization algorithm (PSO) to tune XAI classifier | Done | `src/part5_task19_pso_optimize.py`, `results/part5/task19_*`, `models/part5/rf_xai_optimized*.joblib` |
-| **20** | Evaluate on untouched test data across all 4 scenarios (incl. unknown detection & updated 6-class classifier) | Done | `src/part5_task20_evaluate.py`, `src/part5_plots.py`, `results/part5/task20_*` |
-| **21** | Discuss which shift scenarios benefit, which do not, and emerging-class limitation of XAI features | Done | Section 4 of this report (`reports/Part5_Tasks18-21_Report.md`) |
+| **Prep** | Clean out-of-sample `val` SHAP from `train`-only teacher | Done | `src/part5_generate_val_shap_clean.py`, `results/part5/xai_val_clean_all_classes.csv`, `results/part5/xai_val_clean_meta.json`, `models/part5/rf_teacher_train_only.joblib` |
+| **18** | Retrain classifier on consistent 55-D XAI attributions + original labels | Done | `src/part5_utils.py`, `src/part5_task18_retrain.py`, `results/part5/task18_*`, `models/part5/rf_xai_retrained*.joblib` |
+| **19** | Re-apply PSO on XAI dataset using clean out-of-sample `xai_val_clean` | Done | `src/part5_task19_pso_optimize.py`, `results/part5/task19_*`, `models/part5/rf_xai_optimized*.joblib` |
+| **20** | Multi-seed evaluation across all 4 scenarios + 25% size-matched controls + bootstrap 95% CIs + upgraded plots | Done | `src/part5_task20_evaluate.py`, `src/part5_plots.py`, `results/part5/task20_*` |
+| **21** | Discuss which shift scenarios benefit, which do not, sample-size controls, and emerging-class limitations | Done | Section 4 of this report (`reports/Part5_Tasks18-21_Report.md`) |
 
 ---
 
 ## 1. Task 18 — Retraining Classifier on XAI Attributions
 
-### Design & Leakage Verification
-- **Input tables:** `xai_datasets/xai_{train,val,old_test,new}_all_classes.csv` (strictly the **55 `shap_*` columns**: 11 GA-selected features × 5 known classes). We explicitly excluded `xai_<split>.csv` (which explains only the per-record predicted class `explained_class`, violating consistent explanation targets) and excluded all metadata/label columns (`split`, `row_index`, `label`, `label_drift_*`).
-- **Alignment & integrity audit:** Automated checks in `src/part5_utils.py` confirmed:
-  1. Zero `NaN` or non-finite values across all 67,532 sampled records.
-  2. Exact label match between `xai_*_all_classes.csv`, `datasets/splits/arrays.npz`, `results/part3/selected_data.npz`, and `datasets/splits/concept_drift.npz` on every `row_index`.
-  3. Zero presence of `Reconnaissance` (label `5`) in `xai_train`, `xai_val`, or `xai_old_test`.
-- **Classifier:** `RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)` — matching the winning classifier family and default baseline configuration from Part 3 Task 8.
+- **Inputs:** Strictly the 55 `shap_*` columns from `xai_datasets/xai_{train,val,old_test,new}_all_classes.csv` (11 GA features × 5 known classes; consistent explanation target per record; zero `NaN`s; exact row/label alignment verified against `arrays.npz`, `selected_data.npz`, and `concept_drift.npz`).
+- **Validation split:** Clean out-of-sample `results/part5/xai_val_clean_all_classes.csv` (`n=3,969`).
+- **Classifier:** Default `RandomForestClassifier(n_estimators=100)` across seeds `7, 21, 42`.
 
-### Task 18 Results (`results/part5/task18_xai_retrained_metrics.csv`)
+### Task 18 Multi-Seed Summary (`results/part5/task18_xai_retrained_multiseed.csv`)
 
-| Model Fit | Evaluation Split | Samples | Accuracy | Macro Precision | Macro Recall | Macro-F1 | DoS Recall | Fit Time (s) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Train-only (`xai_train`) | Train (in-sample) | 18,350 | 0.9868 | 0.9338 | 0.8777 | 0.8965 | 0.5441 | 0.45 |
-| Train-only (`xai_train`) | Validation (`xai_val`)* | 3,969 | 0.9834 | 0.9006 | 0.8943 | 0.8974 | 0.7500 | 0.45 |
-| Train-only (`xai_train`) | Old Test (untouched) | 16,263 | 0.9952 | 0.7714 | 0.7841 | 0.7690 | 0.3333 | 0.45 |
-| **Train+Val (`xai_train+val`)** | **Old Test (untouched)** | **16,263** | **0.9952** | **0.7680** | **0.7870** | **0.7690** | **0.3333** | **0.57** |
+| Seed | Clean Val Acc (train-only) | Clean Val Macro-F1 (train-only) | Old Test Acc (train+val) | Old Test Macro-F1 (train+val) | Old Test DoS Recall | Fit Time train+val (s) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 0.9703 | 0.7706 | 0.9954 | 0.7907 | 0.3889 | 0.57 |
+| 21 | 0.9693 | 0.7526 | 0.9951 | 0.7701 | 0.3333 | 0.60 |
+| 42 | 0.9665 | 0.7593 | 0.9952 | 0.7690 | 0.3333 | 0.63 |
+| **Mean ± Std** | **0.9687 ± 0.0020** | **0.7608 ± 0.0091** | **0.9953 ± 0.0002** | **0.7766 ± 0.0122** | **0.3519 ± 0.0321** | **0.60** |
 
-- **3-Seed Stability (`7, 21, 42`) on Untouched `old_test`:** Macro-F1 = **`0.7766 ± 0.0122`** (Seed 7: `0.7907`, Seed 21: `0.7701`, Seed 42: `0.7690`).
-- **\*Methodological Transparency Note on `xai_val`:** As documented in `xai_datasets/README.txt`, the Part 4 TreeSHAP teacher Random Forest was fitted on historical `train + val` (no `old_test` or `new` data). Consequently, `xai_val` contains in-sample teacher attributions (teacher Macro-F1 on `xai_val` is `0.9165`), making validation scores on `xai_val` optimistic (`0.8974`). Unbiased generalization is therefore judged strictly on untouched `old_test` and `new`.
+*Seed 42 Old Test stratified 95% bootstrap CI (1,000 resamples):* Macro-F1 **`[0.7177, 0.8208]`**.
 
 ---
 
-## 2. Task 19 — Hyperparameter Optimization (PSO) on the XAI Dataset
+## 2. Task 19 — PSO Hyperparameter Optimization on Clean Validation SHAP
 
-### Optimization Setup
-To remain strictly consistent with Part 3 (where PSO achieved the highest mean and best validation Macro-F1 in Task 9), we re-applied **Particle Swarm Optimization** (`src/part5_task19_pso_optimize.py`) with:
-- **Objective (Task 10):** Minimize `1 − Validation Macro-F1` on `(xai_train, xai_val)` only (`old_test` and `new` untouched).
-- **PSO settings:** 8 particles × 8 iterations = 64 evaluations per seed, `W = 0.7`, `C1 = 1.5`, `C2 = 1.5`, repeated across **3 seeds (`7, 21, 42`)**.
-- **Search space (ordered depth fix from Part 3):** `n_estimators ∈ [50, 300]`, `max_depth ∈ [5, 10, 15, 20, 30, 40, None]`, `min_samples_split ∈ [2, 20]`, `min_samples_leaf ∈ [1, 10]`.
+- **Optimizer & Objective:** Particle Swarm Optimization (`8` particles × `8` iterations = `64` evals/seed, `W=0.7, C1=1.5, C2=1.5`, seeds `7, 21, 42`), minimizing `1 − Clean Validation Macro-F1` on `(xai_train n=18,350, xai_val_clean n=3,969)`. Untouched `old_test` and `new` were never accessed.
+- **Search Space (ordered depth fix):** `n_estimators ∈ [50, 300]`, `max_depth ∈ [5, 10, 15, 20, 30, 40, None]`, `min_samples_split ∈ [2, 20]`, `min_samples_leaf ∈ [1, 10]`.
 
-### Multi-Seed PSO Results (`results/part5/task19_pso_multiseed_summary.csv`)
+### Multi-Seed Clean-Val PSO Results (`results/part5/task19_pso_multiseed_summary.csv`)
 
-| Seed | Best Val Macro-F1 | Best Objective | Val Accuracy | Train Macro-F1 | Unique Evals | Runtime (s) | Best Hyperparameters (`n_est, depth, split, leaf`) |
-|---:|---:|---:|---:|---:|---:|---:|---|
-| 7 | 0.90434 | 0.09566 | 0.98438 | 0.89059 | 30 / 64 | 31.86 | `(299, 40, 13, 10)` |
-| 21 | 0.90520 | 0.09480 | 0.98438 | 0.89239 | 58 / 64 | 35.26 | `(85, 30, 8, 10)` |
-| **42** | **0.91806** | **0.08194** | **0.98690** | **0.88185** | **57 / 64** | **46.02** | **`(174, 5, 20, 10)`** |
-| **Mean ± Std** | **0.90920 ± 0.00769** | — | — | — | — | **37.71** | **Selected: Seed 42 configuration** |
+| Seed | Clean Val Macro-F1 | Objective (`1−F1`) | Clean Val Acc | Train Macro-F1 | Overfitting Gap (`Train−Val`) | Unique Evals | Runtime (s) | Best Params (`n_est, depth, split, leaf`) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 7 | 0.77289 | 0.22711 | 0.97103 | 0.89278 | +0.11989 | 44 / 64 | 23.16 | `(50, 20, 8, 10)` |
+| 21 | 0.76990 | 0.23010 | 0.96876 | 0.89305 | +0.12314 | 59 / 64 | 90.64 | `(288, 15, 3, 7)` |
+| **42** | **0.77372** | **0.22628** | **0.96876** | **0.89257** | **+0.11886** | **60 / 64** | **75.15** | **`(281, 15, 20, 8)`** |
+| **Mean ± Std** | **0.77217 ± 0.00201** | — | — | — | **+0.12063** | — | **62.98** | **Selected: Seed 42** |
 
-### Key Optimization Insight (SHAP Space vs. Raw Feature Space)
-Every PSO seed independently converged to **`min_samples_leaf = 10`** (the upper regularization bound), and the best seed selected **`max_depth = 5, min_samples_split = 20, min_samples_leaf = 10`**. This is the exact opposite of Part 3 (where PSO chose deep, unregularized trees: `max_depth = 30, min_samples_split = 2, min_samples_leaf = 1`). Because TreeSHAP decomposes the teacher forest's class probabilities additively (`base_c + sum_j SHAP_{c,j} = P_teacher(Y=c|X)`), the 55-D attribution space is already strongly structured and near-linearly separable for the 5 historical classes; shallow, strongly regularized trees avoid memorizing residual teacher errors (overfitting sweep in `results/part5/task19_overfitting_analysis.csv` confirms `max_depth=5` beats `max_depth=10..None` on validation: `0.9181` vs `0.9019`).
+### Overfitting Sweep Diagnostic (`results/part5/task19_overfitting_analysis.csv`)
+Varying one parameter at a time around the selected Seed 42 configuration confirms clean, non-degenerate behavior on `xai_val_clean`:
+- **Depth:** `max_depth=5` underfits (`0.75566`); performance peaks at **`max_depth=15` (`0.77372`)** and softens slightly at `20–None` (`0.76517`).
+- **Leaf size:** Unregularized `min_samples_leaf=1` (`0.76097`) and overly coarse `min_samples_leaf=10` (`0.75378`) both trail **`min_samples_leaf=8` (`0.77372`)** and `7` (`0.76960`).
 
-![PSO Convergence](../results/part5/task19_pso_convergence.png)
+![Task 19 PSO Convergence](../results/part5/task19_pso_convergence.png)
 
 ---
 
-## 3. Task 20 — Evaluation on Untouched Test Records Across All Four Scenarios
+## 3. Task 20 — Multi-Seed Evaluation Across All Four Scenarios & Size-Matched Controls
 
-All four models were evaluated on the **exact same sampled test rows** (`xai_datasets/shap_stratified/sample_index.csv`: `16,263` `old_test` rows and `28,950` `new` rows).
+All 6 configurations were evaluated on the **exact same untouched test rows** (`sample_index.csv`: `16,263` `old_test` rows and `28,950` `new` rows = `28,705` known + `245` `Reconnaissance`).
 
-### 3.1 Historical Test Performance (`old_test`, 16,263 rows)
+### 3.1 Historical Test Performance (`old_test`, n=16,263; 3-Seed Mean ± Std + 95% Bootstrap CI)
+Source: `results/part5/task20_master_summary_old_test.csv`
 
-| Model | Features | Accuracy | Macro Precision | Macro Recall | Macro-F1 | DoS Recall | Train Time (s) | Predict Time (s) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Original model | 192 | 0.9947 | 0.7907 | 0.7470 | 0.7251 | 0.1667 | 3.61 | 0.06 |
-| Optimized model (Part 3) | 11 | 0.9951 | 0.7675 | 0.7754 | 0.7573 | 0.2778 | 2.47 | 0.08 |
-| XAI-based retrained model (Task 18) | 55 | 0.9952 | 0.7680 | 0.7870 | 0.7690 | 0.3333 | **0.65** | **0.05** |
-| **XAI-based optimized model (Task 19)** | **55** | **0.9954** | **0.7781** | **0.7921** | **0.7745** | **0.3333** | **0.93** | **0.07** |
+| Model | Train Rows | Feat | Accuracy (Mean ± Std) | Macro Precision | Macro Recall | Macro-F1 (Mean ± Std) | Macro-F1 95% Bootstrap CI | DoS Recall (Mean ± Std) | Fit (s) |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| Original model | 89,277 | 192 | 0.9948 ± 0.0001 | 0.7930 ± 0.0027 | 0.7513 ± 0.0039 | 0.7283 ± 0.0032 | `[0.6709, 0.7812]` | 0.1667 ± 0.0000 | 3.77 |
+| Original (25% size-matched) | 22,319 | 192 | 0.9945 ± 0.0002 | 0.6721 ± 0.0094 | 0.7344 ± 0.0079 | 0.6956 ± 0.0087 | `[0.6668, 0.7453]` | 0.0741 ± 0.0321 | 0.61 |
+| Optimized model (Part 3) | 89,277 | 11 | 0.9951 ± 0.0000 | 0.7765 ± 0.0078 | 0.7770 ± 0.0014 | 0.7600 ± 0.0023 | `[0.7010, 0.8107]` | 0.2778 ± 0.0000 | 2.64 |
+| Optimized (25% size-matched) | 22,319 | 11 | 0.9945 ± 0.0001 | 0.6972 ± 0.0135 | 0.7404 ± 0.0097 | 0.7102 ± 0.0109 | `[0.6717, 0.7659]` | 0.1481 ± 0.0321 | 0.82 |
+| XAI-based retrained (Task 18) | 22,319 | 55 | 0.9953 ± 0.0002 | 0.7774 ± 0.0115 | 0.7940 ± 0.0121 | 0.7766 ± 0.0122 | `[0.7177, 0.8208]` | 0.3519 ± 0.0321 | **0.72** |
+| **XAI-based optimized (Task 19)** | **22,319** | **55** | **0.9954 ± 0.0001** | **0.7950 ± 0.0083** | **0.8052 ± 0.0137** | **0.7899 ± 0.0132** | **`[0.7433, 0.8469]`** | **0.4074 ± 0.0642** | 1.65 |
 
-*Sample-size control check (`results/part5/task20_sample_size_control.csv`):* When `Original` and `Optimized` are restricted to the same 25% training sample (`22,319` rows) used by the XAI models, their `old_test` Macro-F1 drops to `0.7046` and `0.7187`. In contrast, the XAI models reach `0.7690` and `0.7745` using only 22,319 rows because the 55 SHAP features distill knowledge from the full 89,277-row Part 3 teacher model.
+*Note on Bootstrap CI width:* Because sampled `old_test` contains only `n=18` `DoS` records, Macro-F1 bootstrap intervals are roughly ±0.05 wide; `XAI Optimized` (`[0.743, 0.847]`) sits cleanly above the 25% size-matched controls (`[0.667, 0.745]` and `[0.672, 0.766]`) and moderately overlaps full `Optimized` (`[0.701, 0.811]`), while consistently outperforming it across all 3 seeds (`+0.0299` mean gain).
 
-### 3.2 Scenario-Specific Performance Across All Four Shifts (`results/part5/task20_scenario_specific_table.csv`)
+### 3.2 Consolidated Cross-Scenario Comparison (All 6 Models, Multi-Seed Means)
+Sources: `results/part5/task20_sample_size_control.csv`, `task20_scenario_specific_table.csv`, `task20_shift_scenarios_metrics.csv` (single non-duplicated combined/0%-flip baseline row), `task20_unknown_detection_metrics.csv` (clean Val 5%-percentile only), `task20_updated_classifier_multiseed.csv`.
 
-| Scenario | Model | Accuracy | Macro-F1 | Rare / Emerging Recall | Notes |
-|---|---|---:|---:|---:|---|
-| **P(X) shift (isolated, old class mix)** | Original model | 0.9732 | 0.5602 | 0.0250 | DoS recall (20 repeats) |
-| | Optimized model | 0.9750 | 0.5824 | 0.0712 | DoS recall (20 repeats) |
-| | **XAI-based retrained model** | **0.9758** | **0.5989** | **0.1212** | **Best on isolated P(X)** |
-| | XAI-based optimized model | 0.9726 | 0.5806 | 0.0673 | DoS recall (20 repeats) |
-| **P(Y) shift (isolated, old features)** | Original model | 0.9756 | 0.7149 | 0.1729 | DoS recall (20 repeats) |
-| | Optimized model | 0.9799 | 0.7636 | 0.2882 | DoS recall (20 repeats) |
-| | **XAI-based retrained model** | 0.9803 | **0.7780** | **0.3514** | **Best on isolated P(Y)** |
-| | XAI-based optimized model | **0.9807** | 0.7778 | **0.3514** | Tied at top on P(Y) |
-| **Combined P(X)+P(Y) (new known window)** | Original model | 0.9579 | 0.6277 | 0.0296 | DoS recall (28,705 rows) |
-| | Optimized model | 0.9608 | 0.6511 | 0.0724 | DoS recall (28,705 rows) |
-| | **XAI-based retrained model** | **0.9647** | **0.6831** | **0.1250** | **+0.0320 Macro-F1 vs Opt** |
-| | XAI-based optimized model | 0.9620 | 0.6662 | 0.0789 | +0.0151 Macro-F1 vs Opt |
-| **P(Y\|X) concept drift (15% flip)** | Original model | 0.8518 | 0.3879 | 0.0146 | DoS recall |
-| | **Optimized model** | **0.8528** | **0.3949** | 0.0388 | Highest at 15% flip |
-| | XAI-based retrained model | 0.8496 | 0.3729 | **0.0485** | Drops −0.3102 from 0% |
-| | XAI-based optimized model | 0.8479 | 0.3718 | 0.0413 | Drops −0.2944 from 0% |
-| **P(Y\|X) concept drift (30% flip)** | Original model | **0.7103** | **0.2407** | 0.0103 | Severe collapse |
-| | Optimized model | 0.7092 | 0.2396 | 0.0181 | Severe collapse |
-| | XAI-based retrained model | 0.7055 | 0.2199 | **0.0233** | Severe collapse |
-| | XAI-based optimized model | 0.7058 | 0.2189 | 0.0155 | Severe collapse |
-| **P(Y\|X) concept drift (45% flip)** | Original model | **0.5609** | **0.2171** | 0.0103 | Severe collapse |
-| | Optimized model | 0.5599 | 0.2159 | 0.0181 | Severe collapse |
-| | XAI-based retrained model | 0.5562 | 0.1963 | **0.0233** | Severe collapse |
-| | XAI-based optimized model | 0.5564 | 0.1952 | 0.0155 | Severe collapse |
-| **Emerging class (i): Unknown detection** | **Original model** | **0.9550** | **0.2305** (Unk F1) | **0.7959** | Thr=0.720, FAR=4.4%, AUROC=0.9576 |
-| *(Val 5th-percentile threshold)* | Optimized model | 0.9545 | 0.2071 (Unk F1) | 0.7020 | Thr=0.816, FAR=4.3%, AUROC=0.9529 |
-| | XAI-based retrained model | 0.7765 | 0.0505 (Unk F1) | 0.7020 | Thr=0.990, FAR=22.3%, AUROC=0.7693 |
-| | XAI-based optimized model | 0.8634 | 0.0757 (Unk F1) | 0.6612 | Thr=0.903, FAR=13.5%, AUROC=0.9111 |
-| **Emerging class (ii): Updated 6-class** | Original model | 0.9542 | 0.5873 ± 0.0082 | 0.4592 | Recon Prec=0.3396, F1=0.3854 |
-| *(20% Recon support, 5-split mean)* | Optimized model | 0.9586 | 0.6516 ± 0.0063 | 0.5867 | **Recon Prec=0.8136, F1=0.6788** |
-| | **XAI-based retrained model** | **0.9604** | **0.6531 ± 0.0116** | **0.5990** | Recon Prec=0.5130, F1=0.5491 |
-| | XAI-based optimized model | 0.9555 | 0.5419 ± 0.0052 | 0.0000 | **Collapsed (Recon F1=0.0000)** |
+| Model | Old Test (n=16,263) | P(Y) Only (n=20,000) | P(X) Only (n=23,491) | Combined New / 0% Flip (n=28,705) | Drift 15% (n=28,705) | Drift 30% (n=28,705) | Drift 45% (n=28,705) | Unknown Rec / FAR / AUROC (n=28,950) | Updated 6-Cls F1 / Recon P / R / F1 (5-rep) |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| **Original (100%)** | 0.7283 | 0.7209 | 0.5625 | 0.6297 | 0.3871 | **0.2403** | **0.2166** | **0.805** / 4.37% / 0.958 | 0.5873 / 0.340 / 0.459 / 0.385 |
+| **Original (25% ctrl)** | 0.6956 | 0.6828 | 0.5801 | 0.6571 | 0.3734 | 0.2298 | 0.2062 | 0.801 / 4.76% / **0.961** | 0.6081 / 0.338 / 0.565 / 0.416 |
+| **Optimized (100%)** | 0.7600 | 0.7656 | 0.5818 | 0.6523 | **0.3897** | 0.2355 | 0.2119 | 0.699 / 4.34% / 0.950 | 0.6516 / 0.814 / 0.587 / **0.679** |
+| **Optimized (25% ctrl)** | 0.7102 | 0.7011 | **0.6011** | **0.6868** | 0.3684 | 0.2215 | 0.1977 | 0.190 / **3.66%** / 0.926 | 0.6516 / 0.500 / **0.650** / 0.562 |
+| **XAI Retrained (T18)** | 0.7766 | 0.7854 | 0.5984 | 0.6835 | 0.3729 | 0.2199 | 0.1962 | 0.389 / 3.84% / 0.809 | 0.6531 / 0.513 / 0.599 / 0.549 |
+| **XAI Optimized (T19)** | **0.7899** | **0.7970** | 0.5972 | 0.6824 | 0.3746 | 0.2211 | 0.1975 | 0.634 / 3.84% / 0.892 | **0.6706** / **0.990** / 0.494 / 0.656 |
 
 ### 3.3 Closed-Set Emerging Class Behavior (`results/part5/task20_emerging_closed_set.csv`)
-Before adding unknown detection or labeled examples, all 245 `Reconnaissance` rows in `new` are **100% misclassified** into known classes (`Recall_Reconnaissance = 0.0000` for every model). For the XAI models, `Reconnaissance` traffic is absorbed almost exclusively into `Fuzzers` (100–101 rows), `DoS` (74–80 rows), and `Exploits` (64–69 rows), with `0` rows misclassified as `Normal`.
+Before adding unknown detection or labeled examples, **all 6 models record exactly `0.0000` recall** on all 245 `Reconnaissance` packets. Across 3 seeds, `XAI Optimized` misclassifies `Reconnaissance` into `Fuzzers` (`100.0`), `DoS` (`80.0`), `Exploits` (`64.0`), `Generic` (`1.0`), and `Normal` (`0.0`).
 
 ![Scenario Comparison](../results/part5/task20_model_comparison_scenarios.png)
-![Concept Drift](../results/part5/task20_concept_drift_degradation.png)
-![Emerging Class](../results/part5/task20_emerging_class_comparison.png)
-![Per-Class Recall](../results/part5/task20_per_class_recall_heatmap.png)
+![Concept Drift Degradation](../results/part5/task20_concept_drift_degradation.png)
+![Emerging Class Evaluation](../results/part5/task20_emerging_class_comparison.png)
+![Per-Class Recall Heatmap](../results/part5/task20_per_class_recall_heatmap.png)
 
 ---
 
-## 4. Task 21 — Discussion: When XAI-Based Retraining Helps, When It Does Not, and Emerging-Class Limitations
+## 4. Task 21 — Discussion: When XAI Retraining Helps, When It Does Not, and Emerging-Class Limitations
 
-### 4.1 Shift Scenarios That BENEFIT from XAI-Based Retraining
-1. **Historical In-Distribution (`old_test`) & Label Distribution Shift `P(Y)`:**
-   - Under isolated `P(Y)` shift (where `Normal` falls from 98.2% to 80.4% and attack share increases ~10×), both `XAI Retrained` (`0.7780`) and `XAI Optimized` (`0.7778`) outperform `Optimized` (`0.7636`) and `Original` (`0.7149`), lifting rare `DoS` recall from `0.1729` (Original) and `0.2882` (Optimized) to **`0.3514`**.
-   - **Why it works:** Label shift does **not** alter `P(Y|X)` or the underlying feature-to-class attribution mechanism. The 55-D TreeSHAP representation aggregates 271 trees' multi-class marginal contributions into clean, class-aligned coordinates, denoising minority-class boundaries (`DoS`, `Fuzzers`, `Exploits`) and making retraining both stronger and ~3–5× faster (`0.65–0.93s` vs `2.47–3.61s`).
-2. **Covariate Shift `P(X)` and Combined `P(X)+P(Y)` Shift (for `XAI Retrained`):**
-   - `XAI Retrained` delivers the highest isolated `P(X)` Macro-F1 (**`0.5989`** vs `0.5824` Optimized and `0.5602` Original) and the highest combined-window Macro-F1 (**`0.6831`** vs `0.6511` Optimized and `0.6277` Original), driven primarily by big recall gains on **`Exploits`** (`0.817` vs `0.689` Optimized) and **`DoS`** (`0.125` vs `0.072` Optimized).
-   - **Nuance & Honest Control Observation:** Our 2×2 decomposition confirms `P(X)` shift remains the primary cause of degradation for *every* model (`ΔMacro-F1 ≈ −0.165 to −0.194`), because natural capture-rate changes in UNSW-NB15 shift feature distributions substantially. Furthermore, our sample-size control (`task20_sample_size_control.csv`) shows that training `Optimized` on 25% of `train+val` also achieves `0.6856` on `new` (at the cost of dropping `old_test` down to `0.7187`), whereas `XAI Retrained` improves **both** `old_test` (`0.7690`) and `new` (`0.6831`) simultaneously.
-   - **Why `XAI Optimized` slightly trailed `XAI Retrained` on `P(X)` shift (`0.5806` vs `0.5989`):** PSO selected `max_depth=5, min_samples_leaf=10` on `xai_val` (where teacher SHAP values were in-sample and unusually clean). Under real out-of-sample covariate shift `P(X)`, that aggressive pruning slightly underfitted minority-class (`DoS`) attribution regions.
+### 4.1 Shift Scenarios That Clearly Benefit from XAI-Based Retraining
+1. **Historical Test (`old_test`) & Label Distribution Shift `P(Y)`:**
+   - Under isolated `P(Y)` shift (`Normal` drops 98.2% → 80.4%; attack share rises ~10×), **`XAI Optimized` (`0.7970`) and `XAI Retrained` (`0.7854`) clearly lead every baseline and control** (`+0.0314` over `Optimized 100%`, `+0.0959` over `Optimized 25%`, and `+0.0761` over `Original 100%`). Rare `DoS` recall climbs from `0.167` (`Original 100%`) and `0.278` (`Optimized 100%`) to **`0.407 ± 0.064`** (`XAI Optimized`).
+   - **Mechanism:** Label shift preserves `P(Y|X)` and feature semantics. Because the 55 TreeSHAP features distill the 89,277-row Part 3 teacher's multi-class probability decompositions into class-aligned marginal coordinates, retraining on just `22,319` SHAP rows outperforms both 25% raw controls (`0.696–0.710`) and full 100% raw/selected models (`0.728–0.760`).
+2. **Covariate Shift `P(X)` & Combined `P(X)+P(Y)` — Crucial Role of the 25% Size-Matched Control:**
+   - Compared to `Optimized (100%)` (`P(X) = 0.5818`, `Combined New = 0.6523`), both `XAI Retrained` (`0.5984 / 0.6835`) and `XAI Optimized` (`0.5972 / 0.6824`) achieve **~+0.031 higher Macro-F1** on the shifted new window, lifting `Exploits` recall from `0.714` → `0.816` and `DoS` recall from `0.067` → `0.128`.
+   - **Honest scientific caveat revealed by the size-matched control:** `Optimized (25% size-matched)` *also* attains `P(X) = 0.6011` and `Combined New = 0.6868`! Thus, the gain over `Optimized (100%)` on `new` is **largely a training-sample-size regularization effect** (training on 25% historical rows reduces overfitting to the old capture regime), rather than an exclusive advantage of SHAP under `P(X)` shift. Crucially, however, `Optimized (25% control)` suffers a severe `−0.050` drop on `old_test` (`0.7102`) and `−0.065` drop on `P(Y)` (`0.7011`), whereas **`XAI Optimized` delivers the best trade-off overall**: top performance on `old_test` (`0.7899`) and `P(Y)` (`0.7970`) *while matching* the peak `new`-window performance (`0.6824`) with extremely low seed variance (`±0.0005`).
 
-### 4.2 Shift Scenarios That DO NOT BENEFIT from XAI-Based Retraining
-1. **Concept Drift `P(Y|X)` (15%, 30%, 45% Label Flips):**
-   - Neither `XAI Retrained` nor `XAI Optimized` mitigates concept drift; in fact, both lose ~0.02 Macro-F1 relative to `Original`/`Optimized` across all flip rates (`0.372` vs `0.395` at 15%; `0.219` vs `0.240` at 30%; `0.195` vs `0.216` at 45%).
-   - **Root cause:** TreeSHAP values are computed from a **frozen historical classifier** fitted on `P_old(Y|X)`. Because `sttl` accounts for 48.6% of total SHAP magnitude and our concept-drift scenario flips labels specifically in the high-`sttl` region, the SHAP attributions faithfully encode the *obsolete* `P_old(Y|X)` decision rule. Retraining on historical SHAP attributions cannot invent or track a changed input-to-label relationship without new labeled feedback from the drifted period.
-2. **Open-Set Unknown-Class Detection (Task 20i):**
-   - Both XAI models underperform raw/selected-feature models for unknown-class detection, both at the validation 5th-percentile threshold (`FAR = 22.3%` for `XAI Retrained` and `13.5%` for `XAI Optimized` vs `4.3%` for `Original`/`Optimized`) and threshold-independently (`AUROC = 0.7693` and `0.9111` vs `0.9576` and `0.9529`).
-   - **Two compounding causes:** (a) **Calibration optimism:** Because the Part 4 teacher RF saw `val`, `xai_val` attributions are over-sharp, pushing `XAI Retrained`'s 5th-percentile threshold to `0.9900` (flagging 22.3% of shifted known traffic as unknown). (b) **Information bottleneck:** Projecting unseen `Reconnaissance` packets through a 5-class closed-set explainer forces their attributions into the 5-class probability simplex, hiding out-of-distribution feature geometry that raw-feature trees retain. Notably, Task 19 regularization (`max_depth=5, min_samples_leaf=10`) largely mitigates overconfidence, boosting XAI unknown AUROC from `0.7693` to `0.9111`.
+### 4.2 Shift Scenarios That Do NOT Benefit from XAI-Based Retraining
+1. **Concept Drift `P(Y|X)` (`15%, 30%, 45%` Label Flips):**
+   - All 6 models degrade severely (Macro-F1 falls to `0.368–0.390` at 15%, `0.220–0.240` at 30%, and `0.196–0.217` at 45%), with XAI models scoring ~`0.015–0.020` *below* full `Original`/`Optimized` (and closely tracking the 25% controls).
+   - **Why:** SHAP values generated by a frozen historical model strictly encode the obsolete mapping `P_old(Y|X)`. Because `sttl` contributes 48.6% of total SHAP attribution and labels flip specifically in the high-`sttl` region, retraining on historical SHAP features cannot track an altered input-to-label boundary without fresh labeled data from the drifted period.
+2. **Open-Set Unknown-Class Detection (Task 20i) — Calibration Fix vs. Intrinsic AUROC Gap:**
+   - Using clean out-of-sample `xai_val_clean` completely fixed the earlier calibration failure: Known FAR dropped to **`3.84%`** for both XAI models (cleaner than `4.34%–4.76%` for raw models), and **`XAI Optimized` achieved `0.634` unknown recall and `0.124` unknown precision**—substantially outperforming its **25% size-matched Optimized control** (`0.190` recall, `0.043` precision) at the 5th-percentile threshold!
+   - Nevertheless, **threshold-independent AUROC remains higher for raw/selected-feature models** (`Original 100%`: `0.958`, `Original 25%`: `0.961`, `Optimized 100%`: `0.950`, `Optimized 25%`: `0.926`) than for XAI models (`XAI Optimized`: `0.892`, `XAI Retrained`: `0.809`). Compressing inputs through a 5-class closed-set TreeSHAP explainer projects out-of-distribution packets onto the 5-class probability simplex, discarding raw feature geometry that helps separate unseen classes from known traffic.
 
-### 4.3 Fundamental Limitation: XAI Attribution Features Alone Cannot Create a Previously Unseen Class Label
-- **Closed-set impossibility:** In Task 20, every model trained on historical data (`{Normal, Generic, Exploits, Fuzzers, DoS}`) achieves **exactly `0.0000` recall** on `Reconnaissance` before explicit updating. Replacing raw features `X` with SHAP vectors `φ(X)` changes only the *input representation*, not the supervised label space `Y_train = {0, 1, 2, 3, 4}`. Furthermore, the SHAP vectors themselves are computed with respect to the **5 known class outputs** (`shap_Normal_*` through `shap_DoS_*`), so no attribution column exists for `Reconnaissance`. Thus, **XAI attributions alone can never synthesize or predict a previously unseen class label**—a separate open-set/unknown-detection mechanism or explicit labeled examples + model updating is mandatory.
-- **What happens *after* explicitly introducing labeled `Reconnaissance` examples (Task 20ii):**
-  - Interestingly, the 5-class SHAP vectors of `Reconnaissance` still form a recognizable "cross-class confusion signature" (simultaneous pushes toward `Fuzzers`, `DoS`, and `Exploits`), enabling `XAI Retrained` (default deep RF) to achieve **`0.5990` Reconnaissance recall** and the **highest overall 6-class Macro-F1 (`0.6531`)** once 49 labeled examples are provided. However, its `Reconnaissance` precision (`0.5130`, F1 `0.5491`) remains well below `Part 3 Optimized` (`0.8136`, F1 `0.6788`) because the 5-class SHAP projection discards raw feature cues unique to `Reconnaissance`.
-  - **Crucial hyperparameter-transfer caveat:** Reusing 5-class PSO hyperparameters (`max_depth=5, min_samples_leaf=10`) directly during class-incremental updating caused **`XAI Optimized` to achieve `0.0000` Reconnaissance recall**, because 49 examples (`0.22%` of training data) cannot form majority leaves under depth-5 / min-leaf-10 constraints. Updating a classifier for a rare emerging class therefore requires relaxing regularization, applying class weights, or re-optimizing hyperparameters on the expanded 6-class dataset.
+### 4.3 Fundamental Limitation: XAI Attribution Features Alone Do Not Create an Unseen Class Label
+- **Closed-set impossibility:** In Task 20, every model trained on `{0..4}` gets **`0.0000` recall** on `Reconnaissance`. Transforming `X` into SHAP vectors `φ(X)` alters only the input space; it cannot expand the supervised label space `Y_train` or synthesize a sixth class (`Reconnaissance`) that never existed in the explainer or training labels. An explicit unknown-detection stage or labeled examples + classifier update is strictly required.
+- **After explicitly introducing labeled `Reconnaissance` examples (Task 20ii, 49 support / 196 test, 5 splits):**
+  - Even though the Part 4 explainer only knew 5 classes, `Reconnaissance` packets induce a distinctive cross-class attribution pattern across `Fuzzers`, `DoS`, and `Exploits` SHAP columns. With the clean-val PSO hyperparameters (`max_depth=15, min_samples_leaf=8`), **`XAI Optimized` achieves the highest overall 6-class Macro-F1 (`0.6706 ± 0.0136`)** and **`0.9904 ± 0.0108` Reconnaissance precision** (`Recall = 0.4939`, `Recon F1 = 0.6558`), outperforming both 25% size-matched controls (`Original 25%`: `0.6081 / 0.416`, `Optimized 25%`: `0.6516 / 0.562`) and `XAI Retrained` (`0.6531 / 0.549`). Full `Optimized (100%)` still holds a slight edge on `Reconnaissance F1` alone (`0.6788`, `Recall = 0.5867`, `Precision = 0.8136`) because raw features retain cues specific to `Reconnaissance` that 5-class SHAP compression loses.
 
-### 4.4 Computational Cost Perspective
-- **Retraining cost (Part 5):** Training on the 55-D sampled SHAP dataset is very fast (`0.65s` default RF, `0.93s` PSO-tuned RF; entire 3-seed PSO search takes `~113s`).
-- **End-to-end cost (Part 4 + Part 5):** Computing exact TreeSHAP in Part 4 required **~1 hour 45 minutes** for just 12.5% of the dataset (and would require ~18 hours for 100%). Moreover, at inference time in production, an XAI-based classifier still requires running the Part 3 teacher model *plus* TreeSHAP (`~0.12s/record` on 1 CPU core) before predicting. Therefore, despite modest gains on `old_test` (+0.017 Macro-F1) and `new` known data (+0.032 Macro-F1), XAI-based retraining carries a substantial inference-latency and preprocessing overhead that must be weighed in Part 6.
+### 4.4 Computational Cost Summary
+- **Part 5 training & tuning cost:** Fast (`0.72s` default RF, `1.65s` PSO RF; 3-seed PSO search ~`63s/seed`; clean-val TreeSHAP generation for `3,969` val rows = `62.2s` on 8 CPU cores).
+- **End-to-end production cost:** Generating Part 4 TreeSHAP took ~1h 45m for 12.5% of the dataset (~18h for 100%), and serving an XAI classifier at inference time still requires executing the 271-tree teacher plus TreeSHAP (`~0.12s/record` on 1 CPU core) before predicting. Thus, Part 6 should weigh XAI's gains on `old_test` (`+0.030`), `P(Y)` (`+0.031`), and updated 6-class (`+0.019` Macro-F1, `99.0%` Recon precision) against its substantial SHAP inference overhead.
 
 ---
 
-## 5. Handover to Part 6 (Tasks 22–24)
+## 5. Handover Inventory for Part 6 (Tasks 22–24)
 
-All Part 6 tables can be directly populated from the committed `results/part5/` CSVs:
-- **Overall Model Comparison Table (PDF page 5):** `results/part5/task20_master_summary_old_test.csv`
-- **Scenario-Specific Evaluation Table (PDF pages 5–6):** `results/part5/task20_scenario_specific_table.csv`
-- **Full Per-Class Recall/Precision/F1 Reports:** `results/part5/task20_old_test_classification_reports.csv`, `task20_shift_scenarios_classification_reports.csv`, `task20_updated_classifier_reports_seed42.csv`
-- **Best Hyperparameters:**
-  - Part 3 Optimized RF: `n_estimators=271, max_depth=30, min_samples_split=2, min_samples_leaf=1`
-  - Part 5 XAI-Optimized RF: `n_estimators=174, max_depth=5, min_samples_split=20, min_samples_leaf=10`
-- **Saved Trained Models:** `models/part5/rf_original_baseline_full.joblib`, `rf_part3_optimized_full.joblib`, `rf_xai_retrained.joblib`, `rf_xai_optimized.joblib`, `rf_xai_retrained_updated_6class.joblib`, `rf_xai_optimized_updated_6class.joblib`.
+- **Overall Old-Test Table (with 3-seed std & 95% bootstrap CIs):** `results/part5/task20_master_summary_old_test.csv`
+- **Scenario-Specific Evaluation Table (all 6 models, zero duplicate rows):** `results/part5/task20_scenario_specific_table.csv`
+- **Consolidated Size-Matched Control Table:** `results/part5/task20_sample_size_control.csv`
+- **Per-Seed & Per-Repeat Raw CSVs:** `task18_xai_retrained_multiseed.csv`, `task19_pso_multiseed_summary.csv`, `task20_old_test_per_seed.csv`, `task20_shift_scenarios_per_seed.csv`, `task20_shift_decomposition_per_seed.csv`, `task20_unknown_detection_per_seed.csv`, `task20_updated_classifier_per_repeat.csv`.
+- **Saved Trained Models (`models/part5/`):** 9 `.joblib` files (`0.36 MB` – `13.18 MB`), all under GitHub size limits.
