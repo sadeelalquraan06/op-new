@@ -1,0 +1,6 @@
+,Predicted_Normal,Predicted_Generic,Predicted_Exploits,Predicted_Fuzzers,Predicted_DoS
+Actual_Normal,15941,0,8,25,1
+Actual_Generic,0,111,2,0,0
+Actual_Exploits,0,1,61,14,5
+Actual_Fuzzers,6,0,4,66,0
+Actual_DoS,0,2,4,6,6

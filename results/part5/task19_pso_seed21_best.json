@@ -1,0 +1,22 @@
+{
+    "algorithm": "Particle Swarm Optimization (XAI Dataset)",
+    "objective": "1 - validation_macro_f1",
+    "best_objective": 0.09479534639848775,
+    "best_validation_macro_f1": 0.9052046536015123,
+    "best_validation_accuracy": 0.9843789367598892,
+    "best_validation_macro_precision": 0.9083481587303744,
+    "best_validation_macro_recall": 0.9022480933876077,
+    "best_train_macro_f1": 0.8923883417341291,
+    "best_hyperparameters": {
+        "n_estimators": 85,
+        "max_depth": 30,
+        "min_samples_split": 8,
+        "min_samples_leaf": 10
+    },
+    "particles": 8,
+    "iterations": 8,
+    "unique_evaluations": 58,
+    "total_particle_evaluations": 64,
+    "total_runtime_seconds": 35.26155889988877,
+    "random_seed": 21
+}

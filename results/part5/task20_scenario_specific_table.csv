@@ -1,0 +1,33 @@
+Scenario,Model,Accuracy,Macro_F1,Rare_or_Emerging_Class_Recall,Rare_Class_Note
+"P(X) shift (isolated, old class mix)",Original model,0.9732046315610233,0.5602452246816035,0.025,"DoS recall (isolated P(X), 20 repeats)"
+"P(X) shift (isolated, old class mix)",Optimized model,0.9749968072878975,0.5824376530583694,0.07115384615384615,"DoS recall (isolated P(X), 20 repeats)"
+"P(X) shift (isolated, old class mix)",XAI-based retrained model,0.9757971137882592,0.5988861319131706,0.12115384615384617,"DoS recall (isolated P(X), 20 repeats)"
+"P(X) shift (isolated, old class mix)",XAI-based optimized model,0.9726235579583673,0.5806059768173449,0.06730769230769232,"DoS recall (isolated P(X), 20 repeats)"
+"P(Y) shift (isolated, old features)",Original model,0.9756062196890157,0.7149178961045533,0.17287735849056604,"DoS recall (isolated P(Y), 20 repeats)"
+"P(Y) shift (isolated, old features)",Optimized model,0.9798660066996652,0.7635778016988112,0.28820754716981123,"DoS recall (isolated P(Y), 20 repeats)"
+"P(Y) shift (isolated, old features)",XAI-based retrained model,0.9802959852007401,0.7780395742447473,0.3514150943396227,"DoS recall (isolated P(Y), 20 repeats)"
+"P(Y) shift (isolated, old features)",XAI-based optimized model,0.9807059647017649,0.7778453671821258,0.3514150943396227,"DoS recall (isolated P(Y), 20 repeats)"
+Combined P(X)+P(Y) (full sampled new window),Original model,0.9579167392440341,0.6277078830521846,0.029605263157894735,DoS recall (combined new known window)
+Combined P(X)+P(Y) (full sampled new window),Optimized model,0.9608430587005748,0.6510830770754291,0.07236842105263158,DoS recall (combined new known window)
+Combined P(X)+P(Y) (full sampled new window),XAI-based retrained model,0.9647099808395749,0.6830673696968894,0.125,DoS recall (combined new known window)
+Combined P(X)+P(Y) (full sampled new window),XAI-based optimized model,0.962027521337746,0.6661568075487577,0.07894736842105263,DoS recall (combined new known window)
+P(Y|X) concept drift (15% label flip),Original model,0.8518376589444348,0.38788661823199,0.014563106796116505,DoS recall (15% flip)
+P(Y|X) concept drift (15% label flip),Optimized model,0.8527782616268943,0.3948559256804765,0.038834951456310676,DoS recall (15% flip)
+P(Y|X) concept drift (15% label flip),XAI-based retrained model,0.8496429193520293,0.37293307231112743,0.04854368932038835,DoS recall (15% flip)
+P(Y|X) concept drift (15% label flip),XAI-based optimized model,0.8479010625326598,0.3717754732096433,0.0412621359223301,DoS recall (15% flip)
+P(Y|X) concept drift (30% label flip),Original model,0.7102943738024734,0.24072385960892467,0.0103359173126615,DoS recall (30% flip)
+P(Y|X) concept drift (30% label flip),Optimized model,0.7092492597108517,0.23956626901423816,0.01808785529715762,DoS recall (30% flip)
+P(Y|X) concept drift (30% label flip),XAI-based retrained model,0.7055216861174012,0.21992626054650458,0.023255813953488372,DoS recall (30% flip)
+P(Y|X) concept drift (30% label flip),XAI-based optimized model,0.7057655460721128,0.21887096171981116,0.015503875968992248,DoS recall (30% flip)
+P(Y|X) concept drift (45% label flip),Original model,0.560947570109737,0.21709116539470547,0.0103359173126615,DoS recall (45% flip)
+P(Y|X) concept drift (45% label flip),Optimized model,0.5599024560181153,0.2159391119988276,0.01808785529715762,DoS recall (45% flip)
+P(Y|X) concept drift (45% label flip),XAI-based retrained model,0.5561748824246647,0.19630171838793722,0.023255813953488372,DoS recall (45% flip)
+P(Y|X) concept drift (45% label flip),XAI-based optimized model,0.5564187423793764,0.19523557082460627,0.015503875968992248,DoS recall (45% flip)
+"Emerging class (unknown detection, Val-5% thr)",Original model,0.9550259067357513,0.2304964539007092,0.7959183673469388,Unknown (Recon) recall; AUROC=0.9576; FAR=0.0436
+"Emerging class (unknown detection, Val-5% thr)",Optimized model,0.9545077720207253,0.20710415412402167,0.7020408163265306,Unknown (Recon) recall; AUROC=0.9529; FAR=0.0433
+"Emerging class (unknown detection, Val-5% thr)",XAI-based retrained model,0.7764766839378239,0.050476889214966986,0.7020408163265306,Unknown (Recon) recall; AUROC=0.7693; FAR=0.2229
+"Emerging class (unknown detection, Val-5% thr)",XAI-based optimized model,0.863419689119171,0.07573632538569426,0.6612244897959184,Unknown (Recon) recall; AUROC=0.9111; FAR=0.1349
+"Emerging class (updated 6-class, 20% Recon support)",Original model,0.9541953565620567,0.587302112016458,0.4591836734693878,Recon recall (5-rep mean); Recon F1=0.3854
+"Emerging class (updated 6-class, 20% Recon support)",Optimized model,0.9585827480017992,0.651571109415275,0.5867346938775511,Recon recall (5-rep mean); Recon F1=0.6788
+"Emerging class (updated 6-class, 20% Recon support)",XAI-based retrained model,0.9604373551088198,0.653101393768776,0.5989795918367348,Recon recall (5-rep mean); Recon F1=0.5491
+"Emerging class (updated 6-class, 20% Recon support)",XAI-based optimized model,0.9554963496072801,0.5418694338740843,0.0,Recon recall (5-rep mean); Recon F1=0.0000

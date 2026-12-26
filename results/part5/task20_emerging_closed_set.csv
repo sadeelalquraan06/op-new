@@ -1,0 +1,5 @@
+Model,Samples,Accuracy_6class,Macro_F1_6class,Recall_Reconnaissance,Recon_Pred_As_Normal,Recon_Pred_As_Generic,Recon_Pred_As_Exploits,Recon_Pred_As_Fuzzers,Recon_Pred_As_DoS
+Original model,28950,0.9498100172711572,0.5120055956955034,0.0,1,24,76,114,30
+Optimized model,28950,0.9527115716753023,0.5301829395411949,0.0,1,1,55,114,74
+XAI-based retrained model,28950,0.956545768566494,0.55396008559987,0.0,0,1,64,100,80
+XAI-based optimized model,28950,0.9538860103626943,0.5415863617125783,0.0,0,1,69,101,74

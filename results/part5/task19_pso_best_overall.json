@@ -1,0 +1,52 @@
+{
+    "selected_from_seed": 42,
+    "best_validation_macro_f1": 0.9180646961986219,
+    "best_objective": 0.08193530380137815,
+    "best_hyperparameters": {
+        "n_estimators": 174,
+        "max_depth": 5,
+        "min_samples_split": 20,
+        "min_samples_leaf": 10
+    },
+    "multiseed_mean_val_macro_f1": 0.909202150160481,
+    "multiseed_std_val_macro_f1": 0.007687438046967567,
+    "multiseed_mean_runtime_seconds": 37.71434766659513,
+    "final_model_fit_train_only_seconds": 0.7251720000058413,
+    "final_model_fit_train_val_seconds": 0.9206828000023961,
+    "search_space": {
+        "n_estimators": [
+            50,
+            300
+        ],
+        "max_depth": [
+            5,
+            10,
+            15,
+            20,
+            30,
+            40,
+            null
+        ],
+        "min_samples_split": [
+            2,
+            20
+        ],
+        "min_samples_leaf": [
+            1,
+            10
+        ]
+    },
+    "pso_settings": {
+        "particles": 8,
+        "iterations": 8,
+        "W": 0.7,
+        "C1": 1.5,
+        "C2": 1.5,
+        "seeds": [
+            7,
+            21,
+            42
+        ]
+    },
+    "methodological_note": "Optimization strictly used xai_train and xai_val only (old_test and new remained untouched). Validation Macro-F1 values are elevated (~0.90) because the Part 4 TreeSHAP teacher was fitted on historical train+val."
+}

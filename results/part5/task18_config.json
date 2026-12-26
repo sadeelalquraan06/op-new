@@ -1,0 +1,26 @@
+{
+  "task": "Task 18 - XAI-Based Classifier Retraining",
+  "classifier": "RandomForestClassifier",
+  "hyperparameters": {
+    "n_estimators": 100,
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "xai_source_files": [
+    "xai_datasets/xai_train_all_classes.csv",
+    "xai_datasets/xai_val_all_classes.csv",
+    "xai_datasets/xai_old_test_all_classes.csv"
+  ],
+  "n_xai_features": 55,
+  "explanation_target": "All 5 known classes (consistent 55-feature SHAP vector per record)",
+  "train_samples": 18350,
+  "val_samples": 3969,
+  "train_val_samples": 22319,
+  "old_test_samples": 16263,
+  "seeds_tested": [
+    7,
+    21,
+    42
+  ],
+  "methodological_note": "The Part 4 TreeSHAP explainer model was fitted on historical train+val (no old_test or new data). Therefore, validation scores on xai_val reflect in-sample teacher SHAP attributions and are optimistic; unbiased historical performance is reported on untouched xai_old_test."
+}

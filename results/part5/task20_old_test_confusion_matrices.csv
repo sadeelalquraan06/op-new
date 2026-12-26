@@ -1,0 +1,21 @@
+Model,Actual_Class,Predicted_Normal,Predicted_Generic,Predicted_Exploits,Predicted_Fuzzers,Predicted_DoS
+Original model,Actual_Normal,15939,0,6,30,0
+Original model,Actual_Generic,0,109,3,1,0
+Original model,Actual_Exploits,0,0,64,16,1
+Original model,Actual_Fuzzers,0,0,14,62,0
+Original model,Actual_DoS,0,0,10,5,3
+Optimized model,Actual_Normal,15940,0,6,28,1
+Optimized model,Actual_Generic,0,111,2,0,0
+Optimized model,Actual_Exploits,0,1,64,13,3
+Optimized model,Actual_Fuzzers,3,0,10,63,0
+Optimized model,Actual_DoS,0,2,5,6,5
+XAI-based retrained model,Actual_Normal,15941,0,8,25,1
+XAI-based retrained model,Actual_Generic,0,111,2,0,0
+XAI-based retrained model,Actual_Exploits,0,1,61,14,5
+XAI-based retrained model,Actual_Fuzzers,6,0,4,66,0
+XAI-based retrained model,Actual_DoS,0,2,4,6,6
+XAI-based optimized model,Actual_Normal,15942,0,8,24,1
+XAI-based optimized model,Actual_Generic,0,111,2,0,0
+XAI-based optimized model,Actual_Exploits,0,0,62,15,4
+XAI-based optimized model,Actual_Fuzzers,4,0,5,67,0
+XAI-based optimized model,Actual_DoS,0,0,6,6,6

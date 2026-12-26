@@ -1,0 +1,5 @@
+Model,TN_Known_as_Known,FP_Known_as_Unknown,FN_Unknown_as_Known,TP_Unknown_as_Unknown
+Original model,27453,1252,50,195
+Optimized model,27461,1244,73,172
+XAI-based retrained model,22307,6398,73,172
+XAI-based optimized model,24834,3871,83,162
