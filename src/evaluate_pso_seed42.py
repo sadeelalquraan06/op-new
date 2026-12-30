@@ -25,7 +25,7 @@ y_val = data["y_val"]
 # Load PSO selected features
 result_path = (
     ROOT / "results" / "part2" /
-    "pso_pop30_iter30" / "seed_42" / "pso_result.json"
+    "pso_pop30_iter30_lambda005" / "seed_42" / "pso_result.json"
 )
 
 with open(result_path, "r") as f:

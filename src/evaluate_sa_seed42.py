@@ -23,7 +23,7 @@ y_val = data["y_val"]
 
 # Load SA selected features
 result_path = (
-    ROOT / "results" / "part2" / "sa_30_30"
+    ROOT / "results" / "part2" / "sa_30_30_lambda005"
     / "seed_42" / "sa_result.json"
 )
 
@@ -108,7 +108,7 @@ evaluation = {
 }
 
 output_path = (
-    ROOT / "results" / "part2" / "sa_30_30"
+    ROOT / "results" / "part2" / "sa_30_30_lambda005"
     / "seed_42" / "sa_evaluation.json"
 )
 

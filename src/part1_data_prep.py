@@ -49,15 +49,17 @@ for p in ['datasets/raw', 'datasets/interim', 'datasets/splits', 'src', 'models'
 print(sorted(os.listdir('.')))
 
 # Shared config (the whole team must use the same SEED)
-with open("src/config.py", "w") as f:
-    f.write(
-        'SEED = 42\n'
-        'RAW_DIR = "datasets/raw"\n'
-        'INTERIM_DIR = "datasets/interim"\n'
-        'SPLITS_DIR = "datasets/splits"\n'
-        'TIME_COL = "Stime"\n'
-        'LABEL_COL = "attack_cat"\n'
-    )
+# Written only if missing, so the Part 2 settings already in config.py are kept.
+if not os.path.exists("src/config.py"):
+    with open("src/config.py", "w") as f:
+        f.write(
+            'SEED = 42\n'
+            'RAW_DIR = "datasets/raw"\n'
+            'INTERIM_DIR = "datasets/interim"\n'
+            'SPLITS_DIR = "datasets/splits"\n'
+            'TIME_COL = "Stime"\n'
+            'LABEL_COL = "attack_cat"\n'
+        )
 
 sys.path.append("src")
 from config import SEED  # noqa: E402
